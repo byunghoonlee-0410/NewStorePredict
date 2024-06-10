@@ -1,0 +1,884 @@
+{
+	"rlestCd": "2236179",
+	"rlestNm": "포항죽도희망점",
+	"rlestDgre": 1,
+	"rlestIvstDt": "20220321",
+	"rlestPsnEmpNo": "507600",
+	"rlestPsnEmpNm": "이병주",
+	"zipNo": "37743",
+	"basicsAddr": "부산 부산진구 가야동",
+	"detailAddr": "629번지",
+	"omtAdmdCd": "",
+	"omtAdmdNm": "",
+	"rlestStatCd": "3",
+	"rlestDtlStatCd": "31",
+	"rlestDtlStatNm": "패널완료",
+	"locChrctCd1": "04",
+	"locChrctCd2": "",
+	"salesPredHoshdCnt": "",
+	"maketCd": "A3",
+	"maketImmYn": "N",
+	"locationTypePcnt1": 100,
+	"locationTypePcnt2": null,
+	"locationTypePcnt3": 0,
+	"locationTypePcnt4": null,
+	"locationTypePcnt5": null,
+	"locationTypePcnt6": null,
+	"locationTypePcnt7": null,
+	"residentialHousehold" : [
+		{
+			"gridSpCd" : "1",
+			"gridSpNm" : "GRID1",
+			"hoshdCntCnt1" : 129,
+			"hoshdCntCnt2" : 24,
+			"hoshdCntCnt3" : 22,
+			"hoshdCntCnt4" : 113
+		},
+		{
+			"gridSpCd" : "2",
+			"gridSpNm" : "GRID2",
+			"hoshdCntCnt1" : null,
+			"hoshdCntCnt2" : null,
+			"hoshdCntCnt3" : null,
+			"hoshdCntCnt4" : null
+		},
+		{
+			"gridSpCd" : "3",
+			"gridSpNm" : "GRID3",
+			"hoshdCntCnt1" : null,
+			"hoshdCntCnt2" : null,
+			"hoshdCntCnt3" : null,
+			"hoshdCntCnt4" : null
+		},
+		{
+			"gridSpCd" : "4",
+			"gridSpNm" : "GRID4",
+			"hoshdCntCnt1" : 38,
+			"hoshdCntCnt2" : 16,
+			"hoshdCntCnt3" : 0,
+			"hoshdCntCnt4" : 0
+		},
+		{
+			"gridSpCd" : "5",
+			"gridSpNm" : "GRID5",
+			"hoshdCntCnt1" : 0,
+			"hoshdCntCnt2" : 0,
+			"hoshdCntCnt3" : 0,
+			"hoshdCntCnt4" : 76
+		},
+		{
+			"gridSpCd" : "6",
+			"gridSpNm" : "GRID6",
+			"hoshdCntCnt1" : 0,
+			"hoshdCntCnt2" : 8,
+			"hoshdCntCnt3" : 0,
+			"hoshdCntCnt4" : 76
+		},
+		{
+			"gridSpCd" : "7",
+			"gridSpNm" : "GRID7",
+			"hoshdCntCnt1" : null,
+			"hoshdCntCnt2" : null,
+			"hoshdCntCnt3" : null,
+			"hoshdCntCnt4" : null
+		},		
+		{
+			"gridSpCd" : "8",
+			"gridSpNm" : "GRID8",
+			"hoshdCntCnt1" : 0,
+			"hoshdCntCnt2" : 0,
+			"hoshdCntCnt3" : 34,
+			"hoshdCntCnt4" : 0
+		},
+		{
+			"gridSpCd" : "9",
+			"gridSpNm" : "GRID9",
+			"hoshdCntCnt1" : null,
+			"hoshdCntCnt2" : null,
+			"hoshdCntCnt3" : null,
+			"hoshdCntCnt4" : null
+		}
+	],
+	"passRate" : [
+		{
+			"gridSpCd" : "1",
+			"gridSpNm" : "GRID1",
+			"passRateSelCd" : "1"
+		},	
+		{
+			"gridSpCd" : "2",
+			"gridSpNm" : "GRID2",
+			"passRateSelCd" : "2"
+		},	
+		{
+			"gridSpCd" : "3",
+			"gridSpNm" : "GRID3",
+			"passRateSelCd" : "2"
+		},	
+		{
+			"gridSpCd" : "4",
+			"gridSpNm" : "GRID4",
+			"passRateSelCd" : "1"
+		},	
+		{
+			"gridSpCd" : "5",
+			"gridSpNm" : "GRID5",
+			"passRateSelCd" : "4"
+		},	
+		{
+			"gridSpCd" : "6",
+			"gridSpNm" : "GRID6",
+			"passRateSelCd" : "4"
+		},	
+		{
+			"gridSpCd" : "7",
+			"gridSpNm" : "GRID7",
+			"passRateSelCd" : "4"
+		},	
+		{
+			"gridSpCd" : "8",
+			"gridSpNm" : "GRID8",
+			"passRateSelCd" : "2"
+		},	
+		{
+			"gridSpCd" : "9",
+			"gridSpNm" : "GRID9",
+			"passRateSelCd" : "4"
+		}
+	],
+	"backFacilWorker" :[
+		{
+			"gridSpCd" : "1",
+			"gridSpNm" : "GRID1",
+			"bzcatCd" : "10",
+			"bzcatNm" : "사무실",
+			"maleWrkrCnt" : 35,
+			"fmaleWrkrCnt" : 15
+		},
+		{
+			"gridSpCd" : "2",
+			"gridSpNm" : "GRID2",
+			"bzcatCd" : "10",
+			"bzcatNm" : "사무실",
+			"maleWrkrCnt" : null,
+			"fmaleWrkrCnt" : null
+		},
+		{
+			"gridSpCd" : "3",
+			"gridSpNm" : "GRID3",
+			"bzcatCd" : "10",
+			"bzcatNm" : "사무실",
+			"maleWrkrCnt" : null,
+			"fmaleWrkrCnt" : null
+		},
+		{
+			"gridSpCd" : "4",
+			"gridSpNm" : "GRID4",
+			"bzcatCd" : "10",
+			"bzcatNm" : "사무실",
+			"maleWrkrCnt" : null,
+			"fmaleWrkrCnt" : null
+		},
+		{
+			"gridSpCd" : "5",
+			"gridSpNm" : "GRID5",
+			"bzcatCd" : "10",
+			"bzcatNm" : "사무실",
+			"maleWrkrCnt" : null,
+			"fmaleWrkrCnt" : null
+		},
+		{
+			"gridSpCd" : "6",
+			"gridSpNm" : "GRID6",
+			"bzcatCd" : "10",
+			"bzcatNm" : "사무실",
+			"maleWrkrCnt" : null,
+			"fmaleWrkrCnt" : null
+		},
+		{
+			"gridSpCd" : "7",
+			"gridSpNm" : "GRID7",
+			"bzcatCd" : "10",
+			"bzcatNm" : "사무실",
+			"maleWrkrCnt" : null,
+			"fmaleWrkrCnt" : null
+		},
+		{
+			"gridSpCd" : "8",
+			"gridSpNm" : "GRID8",
+			"bzcatCd" : "10",
+			"bzcatNm" : "사무실",
+			"maleWrkrCnt" : null,
+			"fmaleWrkrCnt" : null
+		},
+		{
+			"gridSpCd" : "9",
+			"gridSpNm" : "GRID9",
+			"bzcatCd" : "10",
+			"bzcatNm" : "사무실",
+			"maleWrkrCnt" : null,
+			"fmaleWrkrCnt" : null
+		},
+		{
+			"gridSpCd" : "1",
+			"gridSpNm" : "GRID1",
+			"bzcatCd" : "31",
+			"bzcatNm" : "식당,유흥",
+			"maleWrkrCnt" : 18,
+			"fmaleWrkrCnt" : 18
+		},
+		{
+			"gridSpCd" : "2",
+			"gridSpNm" : "GRID2",
+			"bzcatCd" : "31",
+			"bzcatNm" : "식당,유흥",
+			"maleWrkrCnt" : null,
+			"fmaleWrkrCnt" : null
+		},
+		{
+			"gridSpCd" : "3",
+			"gridSpNm" : "GRID3",
+			"bzcatCd" : "31",
+			"bzcatNm" : "식당,유흥",
+			"maleWrkrCnt" : null,
+			"fmaleWrkrCnt" : null
+		},
+		{
+			"gridSpCd" : "4",
+			"gridSpNm" : "GRID4",
+			"bzcatCd" : "31",
+			"bzcatNm" : "식당,유흥",
+			"maleWrkrCnt" : null,
+			"fmaleWrkrCnt" : null
+		},
+		{
+			"gridSpCd" : "5",
+			"gridSpNm" : "GRID5",
+			"bzcatCd" : "31",
+			"bzcatNm" : "식당,유흥",
+			"maleWrkrCnt" : null,
+			"fmaleWrkrCnt" : null
+		},
+		{
+			"gridSpCd" : "6",
+			"gridSpNm" : "GRID6",
+			"bzcatCd" : "31",
+			"bzcatNm" : "식당,유흥",
+			"maleWrkrCnt" : null,
+			"fmaleWrkrCnt" : null
+		},
+		{
+			"gridSpCd" : "7",
+			"gridSpNm" : "GRID7",
+			"bzcatCd" : "31",
+			"bzcatNm" : "식당,유흥",
+			"maleWrkrCnt" : null,
+			"fmaleWrkrCnt" : null
+		},
+		{
+			"gridSpCd" : "8",
+			"gridSpNm" : "GRID8",
+			"bzcatCd" : "31",
+			"bzcatNm" : "식당,유흥",
+			"maleWrkrCnt" : null,
+			"fmaleWrkrCnt" : null
+		},
+		{
+			"gridSpCd" : "9",
+			"gridSpNm" : "GRID9",
+			"bzcatCd" : "31",
+			"bzcatNm" : "식당,유흥",
+			"maleWrkrCnt" : null,
+			"fmaleWrkrCnt" : null
+		},
+		{
+			"gridSpCd" : "1",
+			"gridSpNm" : "GRID1",
+			"bzcatCd" : "36",
+			"bzcatNm" : "일반상업(식당.유흥외)",
+			"maleWrkrCnt" : null,
+			"fmaleWrkrCnt" : null
+		},
+		{
+			"gridSpCd" : "2",
+			"gridSpNm" : "GRID2",
+			"bzcatCd" : "36",
+			"bzcatNm" : "일반상업(식당.유흥외)",
+			"maleWrkrCnt" : null,
+			"fmaleWrkrCnt" : null
+		},
+		{
+			"gridSpCd" : "3",
+			"gridSpNm" : "GRID3",
+			"bzcatCd" : "36",
+			"bzcatNm" : "일반상업(식당.유흥외)",
+			"maleWrkrCnt" : null,
+			"fmaleWrkrCnt" : null
+		},
+		{
+			"gridSpCd" : "4",
+			"gridSpNm" : "GRID4",
+			"bzcatCd" : "36",
+			"bzcatNm" : "일반상업(식당.유흥외)",
+			"maleWrkrCnt" : null,
+			"fmaleWrkrCnt" : null
+		},
+		{
+			"gridSpCd" : "5",
+			"gridSpNm" : "GRID5",
+			"bzcatCd" : "36",
+			"bzcatNm" : "일반상업(식당.유흥외)",
+			"maleWrkrCnt" : null,
+			"fmaleWrkrCnt" : null
+		},
+		{
+			"gridSpCd" : "6",
+			"gridSpNm" : "GRID6",
+			"bzcatCd" : "36",
+			"bzcatNm" : "일반상업(식당.유흥외)",
+			"maleWrkrCnt" : null,
+			"fmaleWrkrCnt" : null
+		},
+		{
+			"gridSpCd" : "7",
+			"gridSpNm" : "GRID7",
+			"bzcatCd" : "36",
+			"bzcatNm" : "일반상업(식당.유흥외)",
+			"maleWrkrCnt" : null,
+			"fmaleWrkrCnt" : null
+		},
+		{
+			"gridSpCd" : "8",
+			"gridSpNm" : "GRID8",
+			"bzcatCd" : "36",
+			"bzcatNm" : "일반상업(식당.유흥외)",
+			"maleWrkrCnt" : null,
+			"fmaleWrkrCnt" : null
+		},
+		{
+			"gridSpCd" : "9",
+			"gridSpNm" : "GRID9",
+			"bzcatCd" : "36",
+			"bzcatNm" : "일반상업(식당.유흥외)",
+			"maleWrkrCnt" : null,
+			"fmaleWrkrCnt" : null
+		},
+		{
+			"gridSpCd" : "1",
+			"gridSpNm" : "GRID1",
+			"bzcatCd" : "50",
+			"bzcatNm" : "병원",
+			"maleWrkrCnt" : null,
+			"fmaleWrkrCnt" : null
+		},
+		{
+			"gridSpCd" : "2",
+			"gridSpNm" : "GRID2",
+			"bzcatCd" : "50",
+			"bzcatNm" : "병원",
+			"maleWrkrCnt" : null,
+			"fmaleWrkrCnt" : null
+		},
+		{
+			"gridSpCd" : "3",
+			"gridSpNm" : "GRID3",
+			"bzcatCd" : "50",
+			"bzcatNm" : "병원",
+			"maleWrkrCnt" : null,
+			"fmaleWrkrCnt" : null
+		},
+		{
+			"gridSpCd" : "4",
+			"gridSpNm" : "GRID4",
+			"bzcatCd" : "50",
+			"bzcatNm" : "병원",
+			"maleWrkrCnt" : null,
+			"fmaleWrkrCnt" : null
+		},
+		{
+			"gridSpCd" : "5",
+			"gridSpNm" : "GRID5",
+			"bzcatCd" : "50",
+			"bzcatNm" : "병원",
+			"maleWrkrCnt" : null,
+			"fmaleWrkrCnt" : null
+		},
+		{
+			"gridSpCd" : "6",
+			"gridSpNm" : "GRID6",
+			"bzcatCd" : "50",
+			"bzcatNm" : "병원",
+			"maleWrkrCnt" : null,
+			"fmaleWrkrCnt" : null
+		},
+		{
+			"gridSpCd" : "7",
+			"gridSpNm" : "GRID7",
+			"bzcatCd" : "50",
+			"bzcatNm" : "병원",
+			"maleWrkrCnt" : null,
+			"fmaleWrkrCnt" : null
+		},
+		{
+			"gridSpCd" : "8",
+			"gridSpNm" : "GRID8",
+			"bzcatCd" : "50",
+			"bzcatNm" : "병원",
+			"maleWrkrCnt" : null,
+			"fmaleWrkrCnt" : null
+		},
+		{
+			"gridSpCd" : "9",
+			"gridSpNm" : "GRID9",
+			"bzcatCd" : "50",
+			"bzcatNm" : "병원",
+			"maleWrkrCnt" : null,
+			"fmaleWrkrCnt" : null
+		},
+		{
+			"gridSpCd" : "1",
+			"gridSpNm" : "GRID1",
+			"bzcatCd" : "20",
+			"bzcatNm" : "학원",
+			"maleWrkrCnt" : null,
+			"fmaleWrkrCnt" : null
+		},
+		{
+			"gridSpCd" : "2",
+			"gridSpNm" : "GRID2",
+			"bzcatCd" : "20",
+			"bzcatNm" : "학원",
+			"maleWrkrCnt" : null,
+			"fmaleWrkrCnt" : null
+		},
+		{
+			"gridSpCd" : "3",
+			"gridSpNm" : "GRID3",
+			"bzcatCd" : "20",
+			"bzcatNm" : "학원",
+			"maleWrkrCnt" : null,
+			"fmaleWrkrCnt" : null
+		},
+		{
+			"gridSpCd" : "4",
+			"gridSpNm" : "GRID4",
+			"bzcatCd" : "20",
+			"bzcatNm" : "학원",
+			"maleWrkrCnt" : null,
+			"fmaleWrkrCnt" : null
+		},
+		{
+			"gridSpCd" : "5",
+			"gridSpNm" : "GRID5",
+			"bzcatCd" : "20",
+			"bzcatNm" : "학원",
+			"maleWrkrCnt" : null,
+			"fmaleWrkrCnt" : null
+		},
+		{
+			"gridSpCd" : "6",
+			"gridSpNm" : "GRID6",
+			"bzcatCd" : "20",
+			"bzcatNm" : "학원",
+			"maleWrkrCnt" : null,
+			"fmaleWrkrCnt" : null
+		},
+		{
+			"gridSpCd" : "7",
+			"gridSpNm" : "GRID7",
+			"bzcatCd" : "20",
+			"bzcatNm" : "학원",
+			"maleWrkrCnt" : null,
+			"fmaleWrkrCnt" : null
+		},
+		{
+			"gridSpCd" : "8",
+			"gridSpNm" : "GRID8",
+			"bzcatCd" : "20",
+			"bzcatNm" : "학원",
+			"maleWrkrCnt" : null,
+			"fmaleWrkrCnt" : null
+		},
+		{
+			"gridSpCd" : "9",
+			"gridSpNm" : "GRID9",
+			"bzcatCd" : "20",
+			"bzcatNm" : "학원",
+			"maleWrkrCnt" : null,
+			"fmaleWrkrCnt" : null
+		},
+		{
+			"gridSpCd" : "1",
+			"gridSpNm" : "GRID1",
+			"bzcatCd" : "60",
+			"bzcatNm" : "종교.예식장",
+			"maleWrkrCnt" : null,
+			"fmaleWrkrCnt" : null
+		},
+		{
+			"gridSpCd" : "2",
+			"gridSpNm" : "GRID2",
+			"bzcatCd" : "60",
+			"bzcatNm" : "종교.예식장",
+			"maleWrkrCnt" : null,
+			"fmaleWrkrCnt" : null
+		},
+		{
+			"gridSpCd" : "3",
+			"gridSpNm" : "GRID3",
+			"bzcatCd" : "60",
+			"bzcatNm" : "종교.예식장",
+			"maleWrkrCnt" : null,
+			"fmaleWrkrCnt" : null
+		},
+		{
+			"gridSpCd" : "4",
+			"gridSpNm" : "GRID4",
+			"bzcatCd" : "60",
+			"bzcatNm" : "종교.예식장",
+			"maleWrkrCnt" : null,
+			"fmaleWrkrCnt" : null
+		},
+		{
+			"gridSpCd" : "5",
+			"gridSpNm" : "GRID5",
+			"bzcatCd" : "60",
+			"bzcatNm" : "종교.예식장",
+			"maleWrkrCnt" : null,
+			"fmaleWrkrCnt" : null
+		},
+		{
+			"gridSpCd" : "6",
+			"gridSpNm" : "GRID6",
+			"bzcatCd" : "60",
+			"bzcatNm" : "종교.예식장",
+			"maleWrkrCnt" : null,
+			"fmaleWrkrCnt" : null
+		},
+		{
+			"gridSpCd" : "7",
+			"gridSpNm" : "GRID7",
+			"bzcatCd" : "60",
+			"bzcatNm" : "종교.예식장",
+			"maleWrkrCnt" : null,
+			"fmaleWrkrCnt" : null
+		},
+		{
+			"gridSpCd" : "8",
+			"gridSpNm" : "GRID8",
+			"bzcatCd" : "60",
+			"bzcatNm" : "종교.예식장",
+			"maleWrkrCnt" : null,
+			"fmaleWrkrCnt" : null
+		},
+		{
+			"gridSpCd" : "9",
+			"gridSpNm" : "GRID9",
+			"bzcatCd" : "60",
+			"bzcatNm" : "종교.예식장",
+			"maleWrkrCnt" : null,
+			"fmaleWrkrCnt" : null
+		},
+		{
+			"gridSpCd" : "1",
+			"gridSpNm" : "GRID1",
+			"bzcatCd" : "40",
+			"bzcatNm" : "숙박",
+			"maleWrkrCnt" : 0,
+			"fmaleWrkrCnt" : 3
+		},
+		{
+			"gridSpCd" : "2",
+			"gridSpNm" : "GRID2",
+			"bzcatCd" : "40",
+			"bzcatNm" : "숙박",
+			"maleWrkrCnt" : null,
+			"fmaleWrkrCnt" : null
+		},
+		{
+			"gridSpCd" : "3",
+			"gridSpNm" : "GRID3",
+			"bzcatCd" : "40",
+			"bzcatNm" : "숙박",
+			"maleWrkrCnt" : null,
+			"fmaleWrkrCnt" : null
+		},
+		{
+			"gridSpCd" : "4",
+			"gridSpNm" : "GRID4",
+			"bzcatCd" : "40",
+			"bzcatNm" : "숙박",
+			"maleWrkrCnt" : null,
+			"fmaleWrkrCnt" : null
+		},
+		{
+			"gridSpCd" : "5",
+			"gridSpNm" : "GRID5",
+			"bzcatCd" : "40",
+			"bzcatNm" : "숙박",
+			"maleWrkrCnt" : null,
+			"fmaleWrkrCnt" : null
+		},
+		{
+			"gridSpCd" : "6",
+			"gridSpNm" : "GRID6",
+			"bzcatCd" : "40",
+			"bzcatNm" : "숙박",
+			"maleWrkrCnt" : null,
+			"fmaleWrkrCnt" : null
+		},
+		{
+			"gridSpCd" : "7",
+			"gridSpNm" : "GRID7",
+			"bzcatCd" : "40",
+			"bzcatNm" : "숙박",
+			"maleWrkrCnt" : null,
+			"fmaleWrkrCnt" : null
+		},
+		{
+			"gridSpCd" : "8",
+			"gridSpNm" : "GRID8",
+			"bzcatCd" : "40",
+			"bzcatNm" : "숙박",
+			"maleWrkrCnt" : null,
+			"fmaleWrkrCnt" : null
+		},
+		{
+			"gridSpCd" : "9",
+			"gridSpNm" : "GRID9",
+			"bzcatCd" : "40",
+			"bzcatNm" : "숙박",
+			"maleWrkrCnt" : null,
+			"fmaleWrkrCnt" : null
+		}
+	],
+	"passerBy": [
+		{
+			"timeZoneCd" : "08",
+			"timeZoneNm" : "08:00 ~ 08:15",
+			"passCnt1G1" : 0,
+			"passCnt1G2" : 0,
+			"passCnt2G1" : 0,
+			"passCnt2G2" : 0,
+			"passCnt3G1" : 2,
+			"passCnt3G2" : 1,
+			"passCnt4G1" : 3,
+			"passCnt4G2" : 2,
+			"passCnt5G1" : 3,
+			"passCnt5G2" : 0,
+			"passCnt6G1" : 0,
+			"passCnt6G2" : 0
+		},
+		{
+			"timeZoneCd" : "10",
+			"timeZoneNm" : "10:00 ~ 10:15",
+			"passCnt1G1" : 0,
+			"passCnt1G2" : 1,
+			"passCnt2G1" : 0,
+			"passCnt2G2" : 0,
+			"passCnt3G1" : 0,
+			"passCnt3G2" : 0,
+			"passCnt4G1" : 1,
+			"passCnt4G2" : 0,
+			"passCnt5G1" : 2,
+			"passCnt5G2" : 1,
+			"passCnt6G1" : 1,
+			"passCnt6G2" : 0
+		},
+		{
+			"timeZoneCd" : "12",
+			"timeZoneNm" : "12:00 ~ 12:15",
+			"passCnt1G1" : 0,
+			"passCnt1G2" : 0,
+			"passCnt2G1" : 0,
+			"passCnt2G2" : 0,
+			"passCnt3G1" : 1,
+			"passCnt3G2" : 1,
+			"passCnt4G1" : 6,
+			"passCnt4G2" : 2,
+			"passCnt5G1" : 5,
+			"passCnt5G2" : 2,
+			"passCnt6G1" : 0,
+			"passCnt6G2" : 0
+		},
+		{
+			"timeZoneCd" : "14",
+			"timeZoneNm" : "14:00 ~ 14:15",
+			"passCnt1G1" : 0,
+			"passCnt1G2" : 0,
+			"passCnt2G1" : 0,
+			"passCnt2G2" : 0,
+			"passCnt3G1" : 0,
+			"passCnt3G2" : 0,
+			"passCnt4G1" : 1,
+			"passCnt4G2" : 0,
+			"passCnt5G1" : 2,
+			"passCnt5G2" : 0,
+			"passCnt6G1" : 1,
+			"passCnt6G2" : 0
+		},
+		{
+			"timeZoneCd" : "16",
+			"timeZoneNm" : "16:00 ~ 16:15",
+			"passCnt1G1" : 0,
+			"passCnt1G2" : 0,
+			"passCnt2G1" : 2,
+			"passCnt2G2" : 0,
+			"passCnt3G1" : 1,
+			"passCnt3G2" : 1,
+			"passCnt4G1" : 0,
+			"passCnt4G2" : 0,
+			"passCnt5G1" : 1,
+			"passCnt5G2" : 2,
+			"passCnt6G1" : 0,
+			"passCnt6G2" : 0
+		},
+		{
+			"timeZoneCd" : "18",
+			"timeZoneNm" : "18:00 ~ 18:15",
+			"passCnt1G1" : 0,
+			"passCnt1G2" : 0,
+			"passCnt2G1" : 0,
+			"passCnt2G2" : 0,
+			"passCnt3G1" : 2,
+			"passCnt3G2" : 0,
+			"passCnt4G1" : 3,
+			"passCnt4G2" : 0,
+			"passCnt5G1" : 0,
+			"passCnt5G2" : 1,
+			"passCnt6G1" : 0,
+			"passCnt6G2" : 0
+		},
+		{
+			"timeZoneCd" : "20",
+			"timeZoneNm" : "20:00 ~ 20:15",
+			"passCnt1G1" : 0,
+			"passCnt1G2" : 0,
+			"passCnt2G1" : 0,
+			"passCnt2G2" : 0,
+			"passCnt3G1" : 1,
+			"passCnt3G2" : 0,
+			"passCnt4G1" : 2,
+			"passCnt4G2" : 2,
+			"passCnt5G1" : 4,
+			"passCnt5G2" : 0,
+			"passCnt6G1" : 1,
+			"passCnt6G2" : 0
+		},
+		{
+			"timeZoneCd" : "22",
+			"timeZoneNm" : "22:00 ~ 22:15",
+			"passCnt1G1" : 0,
+			"passCnt1G2" : 0,
+			"passCnt2G1" : 1,
+			"passCnt2G2" : 0,
+			"passCnt3G1" : 4,
+			"passCnt3G2" : 2,
+			"passCnt4G1" : 2,
+			"passCnt4G2" : 0,
+			"passCnt5G1" : 1,
+			"passCnt5G2" : 0,
+			"passCnt6G1" : 0,
+			"passCnt6G2" : 0
+		},
+		{
+			"timeZoneCd" : "24",
+			"timeZoneNm" : "24:00 ~ 24:15",
+			"passCnt1G1" : null,
+			"passCnt1G2" : null,
+			"passCnt2G1" : null,
+			"passCnt2G2" : null,
+			"passCnt3G1" : null,
+			"passCnt3G2" : null,
+			"passCnt4G1" : null,
+			"passCnt4G2" : null,
+			"passCnt5G1" : null,
+			"passCnt5G2" : null,
+			"passCnt6G1" : null,
+			"passCnt6G2" : null
+		}
+	],
+	"excluExtent" : 100,
+	"excluPyngExtent" : 30.3,
+	"strSideIdleSpacYn" : "Y",
+	"strSideParkYn" : "N",
+	"ctsfCnt" : 1,
+	"frontWndwWdth" : 8,
+	"frontCtsfLength" : 8,
+	"sideCtsfLength" : 10,
+	"othCtsfLength" : 0,
+	"frontSnbdLength" : 8,
+	"sideSnbdLength" : 0,
+	"othSnbdLength" : 0,
+	"stairCnt" : 0,
+	"stairHeigh" : 0,
+	"tbcoSalePosblYn" : "Y",
+	"prtrSnbdPosblYn" : "Y",
+	"roadGrdnt" : 0,
+	"prkPosblYn" : "Y",
+	"frontRoadTypeCd" : "1",
+	"sideRoadTypeCd" : "0",
+	"frontRoadOnewayYn" : "N",
+	"sideRoadOnewayYn" : "N",
+	"sdwkWdth" : 0.2,
+	"sdwkSpdstWdth" : 0.5,
+	"strInotOstcYn" : "N",
+	"crswkDistance" : 77,
+	"sbwyEntrDistance" : 0,
+	"ugpsOvpsDistance" : 0,
+	"busSttnDistance" : 130,
+	"bslnCnt" : 2,
+	"maxGen" : null,
+	"minGen" : null,
+	"maxTbco" : null,
+	"minTbco" : null,
+	"maxService" : null,
+	"minService" : null,
+	"competitionStore" : [
+		{
+			"gridSpCd" : "4",
+			"gridSpNm" : "GRID4",
+			"salesPredRegnRivalSeq" : 1,
+			"coNm" : "승미마켓",
+			"regnRivalBizTypeCd" : "20",
+			"mvlnDistance" : 101,
+			"avgDdSalesAmt" : 70,
+			"tbcoHadlgYn" : "Y",
+			"operStartTime" : "08",
+			"operEndTime" : "22",
+			"excluSqmtExtent" : 39.60,
+			"excluPyngExtent" : 12.00,
+			"pssrOfstRate" : 0
+		},
+		{
+			"gridSpCd" : "7",
+			"gridSpNm" : "GRID7",
+			"salesPredRegnRivalSeq" : 1,
+			"coNm" : "코사마트",
+			"regnRivalBizTypeCd" : "20",
+			"mvlnDistance" : 166,
+			"avgDdSalesAmt" : 100,
+			"tbcoHadlgYn" : "Y",
+			"operStartTime" : "07",
+			"operEndTime" : "23",
+			"excluSqmtExtent" : 96.00,
+			"excluPyngExtent" : 29.09,
+			"pssrOfstRate" : 10
+		},
+		{
+			"gridSpCd" : "8",
+			"gridSpNm" : "GRID8",
+			"salesPredRegnRivalSeq" : 1,
+			"coNm" : "CU포항용흥형제점",
+			"regnRivalBizTypeCd" : "10",
+			"mvlnDistance" : 102,
+			"avgDdSalesAmt" : 180,
+			"tbcoHadlgYn" : "Y",
+			"operStartTime" : "01",
+			"operEndTime" : "24",
+			"excluSqmtExtent" : 90.00,
+			"excluPyngExtent" : 27.27,
+			"pssrOfstRate" : 0
+		}
+	]
+}

@@ -1,0 +1,99 @@
+residentialHousehold_columns:
+  - hoshdCntCnt1_GRID1
+  - hoshdCntCnt1_GRIDALL
+  - hoshdCntCnt2_GRID1
+  - hoshdCntCnt2_GRIDALL
+  - hoshdCntCnt3_GRID1
+  - hoshdCntCnt3_GRIDALL
+  - hoshdCntCnt4_GRID1
+  - hoshdCntCnt4_GRIDALL
+pass_rate:
+  1 : 4
+  2 : 3
+  3 : 2
+  4 : 1
+  5 : 0
+backfacilworker_columns:
+  - backFacilWorker_GRID1_10_maleWrkrCnt
+  - backFacilWorker_GRID1_20_maleWrkrCnt
+  - backFacilWorker_GRID1_31_maleWrkrCnt
+  - backFacilWorker_GRID1_36_maleWrkrCnt
+  - backFacilWorker_GRID1_40_maleWrkrCnt
+  - backFacilWorker_GRID1_50_maleWrkrCnt
+  - backFacilWorker_GRID1_60_maleWrkrCnt
+  - backFacilWorker_GRIDALL_10_maleWrkrCnt
+  - backFacilWorker_GRIDALL_20_maleWrkrCnt
+  - backFacilWorker_GRIDALL_31_maleWrkrCnt
+  - backFacilWorker_GRIDALL_36_maleWrkrCnt
+  - backFacilWorker_GRIDALL_40_maleWrkrCnt
+  - backFacilWorker_GRIDALL_50_maleWrkrCnt
+  - backFacilWorker_GRIDALL_60_maleWrkrCnt
+  - backFacilWorker_GRID1_10_fmaleWrkrCnt
+  - backFacilWorker_GRID1_20_fmaleWrkrCnt
+  - backFacilWorker_GRID1_31_fmaleWrkrCnt
+  - backFacilWorker_GRID1_36_fmaleWrkrCnt
+  - backFacilWorker_GRID1_40_fmaleWrkrCnt
+  - backFacilWorker_GRID1_50_fmaleWrkrCnt
+  - backFacilWorker_GRID1_60_fmaleWrkrCnt
+  - backFacilWorker_GRIDALL_10_fmaleWrkrCnt
+  - backFacilWorker_GRIDALL_20_fmaleWrkrCnt
+  - backFacilWorker_GRIDALL_31_fmaleWrkrCnt
+  - backFacilWorker_GRIDALL_36_fmaleWrkrCnt
+  - backFacilWorker_GRIDALL_40_fmaleWrkrCnt
+  - backFacilWorker_GRIDALL_50_fmaleWrkrCnt
+  - backFacilWorker_GRIDALL_60_fmaleWrkrCnt
+passCnt_columns:
+  - passCnt1_0812
+  - passCnt1_1418
+  - passCnt1_2024
+  - passCnt2_0812
+  - passCnt2_1418
+  - passCnt2_2024
+  - passCnt3_0812
+  - passCnt3_1418
+  - passCnt3_2024
+  - passCnt4_0812
+  - passCnt4_1418
+  - passCnt4_2024
+  - passCnt5_0812
+  - passCnt5_1418
+  - passCnt5_2024
+  - passCnt6_0812
+  - passCnt6_1418
+  - passCnt6_2024
+Competition_columns:
+  - competitionStore_GRID1
+  - competitionStore_GRIDALL
+  - competitionStore_avgDdSalesAmt_10
+  - competitionStore_avgDdSalesAmt_20
+  - competitionStore_avgDdSalesAmt_30
+  - competitionStore_avgDdSalesAmt_40
+  - competitionStore_avgDdSalesAmt_61
+  - competitionStore_coNm_10
+  - competitionStore_coNm_20
+  - competitionStore_coNm_30
+  - competitionStore_coNm_40
+  - competitionStore_coNm_61
+  - competitionStore_excluSqmtExtent_10
+  - competitionStore_excluSqmtExtent_20
+  - competitionStore_excluSqmtExtent_30
+  - competitionStore_excluSqmtExtent_40
+  - competitionStore_excluSqmtExtent_61
+df_competitionStore:
+  competitionStore_GRID1: 0
+  competitionStore_GRIDALL: 0
+  competitionStore_avgDdSalesAmt_10: 0
+  competitionStore_avgDdSalesAmt_20: 0
+  competitionStore_avgDdSalesAmt_30: 0
+  competitionStore_avgDdSalesAmt_40: 0
+  competitionStore_avgDdSalesAmt_61: 0
+  competitionStore_coNm_10: 0
+  competitionStore_coNm_20: 0
+  competitionStore_coNm_30: 0
+  competitionStore_coNm_40: 0
+  competitionStore_coNm_61: 0
+  competitionStore_excluSqmtExtent_10: 0
+  competitionStore_excluSqmtExtent_20: 0
+  competitionStore_excluSqmtExtent_30: 0
+  competitionStore_excluSqmtExtent_40: 0
+  competitionStore_excluSqmtExtent_61: 0

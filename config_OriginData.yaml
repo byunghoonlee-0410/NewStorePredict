@@ -1,0 +1,81 @@
+Origin_Data: # 최초 데이터 읽어오는 키-Value 쌍
+  dict_value: # 별도 레이블링이 없이 List Parsing이 필요한 데이터
+    - residentialHousehold # 주거세대 / GRID 단위 + 아파트,연립빌라,단독주택,오피스텔원룸등
+    - passRate # 통과율 / GRID 단위
+    - backFacilWorker # 배후시설근무인 / GRID 단위
+    - passerBy # 통행인 / 시간 + 연령 + 성별 단위
+  Regional_overview: # 지역 개요
+    - rlestCd
+    - rlestNm
+    - rlestDgre
+    - rlestIvstDt
+    - rlestPsnEmpNo
+    - rlestPsnEmpNm
+    - zipNo
+    - basicsAddr
+    - detailAddr
+    - omtAdmdCd
+    - omtAdmdNm
+    - rlestStatCd
+    - rlestDtlStatCd
+    - rlestDtlStatNm
+    - locChrctCd1
+    - locChrctCd2
+    - salesPredHoshdCnt
+    - maketCd
+    - maketImmYn
+    - oldAddr
+  Location_type: # 입지 유형
+    - locationTypePcnt1
+    - locationTypePcnt2
+    - locationTypePcnt3
+    - locationTypePcnt4
+    - locationTypePcnt5
+    - locationTypePcnt6
+    - locationTypePcnt7
+  Store_detail: # 점포 상세
+    - excluExtent
+    - excluPyngExtent
+    - strSideIdleSpacYn
+    - strSideParkYn
+    - ctsfCnt
+    - frontWndwWdth
+    - frontCtsfLength
+    - sideCtsfLength
+    - othCtsfLength
+    - frontSnbdLength
+    - sideSnbdLength
+    - othSnbdLength
+    - stairCnt
+    - stairHeigh
+    - tbcoSalePosblYn
+    - prtrSnbdPosblYn
+    - roadGrdnt
+    - prkPosblYn
+    - frontRoadTypeCd
+    - sideRoadTypeCd
+    - frontRoadOnewayYn
+    - sideRoadOnewayYn
+    - sdwkWdth
+    - sdwkSpdstWdth
+    - strInotOstcYn
+    - crswkDistance
+    - sbwyEntrDistance
+    - ugpsOvpsDistance
+    - busSttnDistance
+    - bslnCnt
+Coordinate_Setting: # 좌표 변환 (WGS84 => KATEC)
+  KATEC:
+    proj: tmerc
+    lat_0: 38N
+    lon_0: 128E
+    ellps: bessel
+    x_0: 400000 
+    y_0: 600000
+    k: 0.9999
+    units: m
+    towgs84: -115.80,474.99,674.11,1.16,-2.31,-1.63,6.43
+  WGS84:
+    proj: latlong
+    datum: WGS84
+    ellps: WGS84
