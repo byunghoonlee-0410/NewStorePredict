@@ -9,6 +9,8 @@ import numpy as np
 RFC가 입력한 데이터를 정제합니다.
 초기에 Json으로 입력이 되므로, 각 요청에 맞게끔 정리하고
 추후 데이터프레임으로 만들기 위한 초기단계입니다.
+2024년 6월 11일 : 입력데이터 비정상에 대한 고민 1차 진행함
+=> 만약 가능하다면, yaml에서 별도로 구성하고 만드는 방법으로 고민해봐야할듯함...
 """
 pd.options.mode.copy_on_write = True
 pd.set_option('future.no_silent_downcasting', True)
@@ -51,17 +53,24 @@ class Origin_Data_Merge:
     def Regional_overview(self):
         """지역 개요 데이터 불러오기"""
         try:
-            self.dict_Reginal_overview = {}
+            dict_Reginal_overview = {}
             for i in _cfg["Origin_Data"]["Regional_overview"]:
-                self.dict_Reginal_overview[i] = self.json_data[i] 
+                dict_Reginal_overview[i] = self.json_data[i] 
+            self.df_Regional_overview = pd.DataFrame(dict_Reginal_overview,index=[0])
+            excluded_col = [i for i in self.df_Regional_overview.columns.to_list() if i not in _cfg["Origin_Data"]["Regional_overview"].keys()] 
+            self.df_Regional_overview[excluded_col] = None
+            print(self.df_Regional_overview)
         except:
             pass
         
     def Location_type(self):
         try:
-            self.dict_Location_type = {}
+            dict_Location_type = {}
             for i in _cfg["Origin_Data"]["Location_type"]:
-                self.dict_Location_type[i] = self.json_data[i]
+                dict_Location_type[i] = self.json_data[i]
+            self.df_Location_type = pd.DataFrame(dict_Location_type,index=[0])
+            excluded_col = [i for i in self.df_Location_type.columns.to_list() if i not in _cfg["Origin_Data"]["Location_type"].keys()] 
+            self.df_Location_type[excluded_col] = None
         except:
             pass
         # return _cfg["Regional_overview"]
@@ -92,9 +101,12 @@ class Origin_Data_Merge:
     
     def Store_detail(self):
         try:
-            self.dict_Store_detail = {}
+            dict_Store_detail = {}
             for i in _cfg["Origin_Data"]["Store_detail"]:
-                self.dict_Store_detail[i] = self.json_data[i]
+                dict_Store_detail[i] = self.json_data[i]
+            self.df_Store_detail = pd.DataFrame(dict_Store_detail,index=[0])
+            excluded_col = [i for i in self.df_Store_detail.columns.to_list() if i not in _cfg["Origin_Data"]["Store_detail"].keys()] 
+            self.df_Store_detail[excluded_col] = None
         except:
             pass
     def Competition_Store(self):
@@ -113,7 +125,8 @@ class Origin_Data_Merge:
             self.passerBy()
             self.Store_detail()
             self.Competition_Store()
-            return self.dict_Reginal_overview, self.dict_Location_type, self.df_residentialHousehold,self.df_passRate,self.df_backFacilWorker,self.df_passerBy,self.dict_Store_detail,self.df_competition_Store
+            return self.df_Regional_overview, self.df_Location_type, self.df_residentialHousehold,self.df_passRate,self.df_backFacilWorker,self.df_passerBy,self.df_Store_detail,self.df_competition_Store
         except:
             pass
         # print("abc")
+        

@@ -61,25 +61,7 @@ passCnt_columns:
   - passCnt6_0812
   - passCnt6_1418
   - passCnt6_2024
-Competition_columns:
-  - competitionStore_GRID1
-  - competitionStore_GRIDALL
-  - competitionStore_avgDdSalesAmt_10
-  - competitionStore_avgDdSalesAmt_20
-  - competitionStore_avgDdSalesAmt_30
-  - competitionStore_avgDdSalesAmt_40
-  - competitionStore_avgDdSalesAmt_61
-  - competitionStore_coNm_10
-  - competitionStore_coNm_20
-  - competitionStore_coNm_30
-  - competitionStore_coNm_40
-  - competitionStore_coNm_61
-  - competitionStore_excluSqmtExtent_10
-  - competitionStore_excluSqmtExtent_20
-  - competitionStore_excluSqmtExtent_30
-  - competitionStore_excluSqmtExtent_40
-  - competitionStore_excluSqmtExtent_61
-df_competitionStore:
+df_competitionStore: # 경쟁점 정보 빈 데이터프레임 만들기
   competitionStore_GRID1: 0
   competitionStore_GRIDALL: 0
   competitionStore_avgDdSalesAmt_10: 0
@@ -97,3 +79,176 @@ df_competitionStore:
   competitionStore_excluSqmtExtent_30: 0
   competitionStore_excluSqmtExtent_40: 0
   competitionStore_excluSqmtExtent_61: 0
+Columns_Fillna: # 빈공간의 데이터를 채움 (Binary, String 등에 따라 변환)
+  float: 
+  - rlestDgre
+  - rlestIvstDt
+  - rlestPsnEmpNo
+  - rlestPsnEmpNm
+  - zipNo
+  - omtAdmdCd
+  - omtAdmdNm
+  - rlestStatCd
+  - rlestDtlStatCd
+  - rlestDtlStatNm
+  - salesPredHoshdCnt
+  - locationTypePcnt1
+  - locationTypePcnt2
+  - locationTypePcnt3
+  - locationTypePcnt4
+  - locationTypePcnt5
+  - locationTypePcnt6
+  - locationTypePcnt7
+  - ctsfCnt
+  - frontWndwWdth
+  - frontCtsfLength
+  - sideCtsfLength
+  - othCtsfLength
+  - frontSnbdLength
+  - sideSnbdLength
+  - othSnbdLength
+  - stairCnt
+  - stairHeigh
+  - roadGrdnt
+  - crswkDistance
+  - sbwyEntrDistance
+  - ugpsOvpsDistance
+  - busSttnDistance
+  - sdwkWdth
+  - sdwkSpdstWdth
+  - bslnCnt
+  - frontRoadTypeCd
+  - sideRoadTypeCd
+  - maxGen
+  - minGen
+  - maxTbco
+  - minTbco
+  - maxService
+  - minService
+  string:
+  - locChrctCd1
+  - locChrctCd2
+  - maketCd
+  binary:
+  - maketImmYn
+  - strSideIdleSpacYn
+  - strSideParkYn
+  - tbcoSalePosblYn
+  - prtrSnbdPosblYn
+  - prkPosblYn
+  - frontRoadOnewayYn
+  - sideRoadOnewayYn
+  - strInotOstcYn
+convert_address:
+    '강원': 'Gangwon'
+    '경기': 'Gyungi'
+    '경남': 'GyungNam'
+    '경북': 'GyungBuk'
+    '광주': 'Gwanju'
+    '대구': 'Daegu'
+    '대전': 'Daejeon'
+    '부산': 'Busan'
+    '서울': 'Seoul'
+    '세종': 'Sejong'
+    '울산': 'Ulsan'
+    '인천': 'Incheon'
+    '전남': 'JeonNam'
+    '전북': 'JeonBuk'
+    '제주': 'Jeju'
+    '충남': 'ChungNam'
+    '충북': 'ChungBuk'
+encoder_list1:
+- locChrctCd1
+- locChrctCd2
+- maketCd
+- Address
+locChrctCd1:
+- '01'
+- '02'
+- '03'
+- '04'
+- 'missing'
+locChrctCd2:
+- '01'
+- '02'
+- '03'
+- '04'
+- '05'
+- '06'
+- '07'
+- 'missing'
+maketCd:
+- A1
+- A2
+- A3
+- A4
+- B1
+- B2
+- B3
+- C1
+- C2
+- C3
+- D1
+- E1
+- missing
+Address:
+- Gangwon
+- Gyungi
+- GyungNam
+- GyungBuk
+- Gwanju
+- Daegu
+- Daejeon
+- Busan
+- Seoul
+- Sejong
+- Ulsan
+- Incheon
+- JeonNam
+- JeonBuk
+- Jeju
+- ChungNam
+- ChungBuk
+- missing
+fillna_missing:
+- locChrctCd1
+- locChrctCd2
+- maketCd
+- basicsAddr
+fillna_YN:
+- maketImmYn
+- strSideIdleSpacYn
+- strSideParkYn
+- tbcoSalePosblYn
+- prtrSnbdPosblYn 
+- prkPosblYn
+- frontRoadOnewayYn
+- sideRoadOnewayYn
+- strInotOstcYn
+maketImmYn:
+- Y
+- N
+strSideIdleSpacYn:
+- Y
+- N
+strSideParkYn:
+- Y
+- N
+tbcoSalePosblYn:
+- Y
+- N
+prtrSnbdPosblYn:
+- Y
+- N
+prkPosblYn:
+- Y
+- N
+frontRoadOnewayYn:
+- Y
+- N
+sideRoadOnewayYn:
+- Y
+- N
+strInotOstcYn:
+- Y
+- N

@@ -285,14 +285,14 @@ class Data_Preprocess_Step_One:
     def find_total_search_upmyundong(self):
         valid_key = requests.get(_cfg_API["Public"]["StatisticsKorea"]["Valid_key_url"],
                 params={"consumer_key":_cfg_API["Public"]["StatisticsKorea"]["sgis_service_id"],
-                        "consumer_secret":_cfg_API["Public"]["StatisticsKorea"]["sgis_security_key"]})
+                        "consumer_secret":_cfg_API["Public"]["StatisticsKorea"]["sgis_security_key"]},verify=False)
         if valid_key.status_code == 200:
             valid_key_accestoken = json.loads(valid_key.text)["result"]["accessToken"]
             upmyundong_cd = requests.get(_cfg_API["Public"]["StatisticsKorea"]["cd_serach_url"],
                                          params={"accessToken":valid_key_accestoken,
                                                  "x_coor":self.long,
                                                  "y_coor":self.lat,
-                                                 "addr_type":20})
+                                                 "addr_type":20},verify=False)
             if upmyundong_cd.status_code == 200:
                 self.upmyundong_cd_text = json.loads(upmyundong_cd.text)["result"][0]
                 final_region_code = self.upmyundong_cd_text["sido_cd"] + self.upmyundong_cd_text["sgg_cd"] + self.upmyundong_cd_text["emdong_cd"]
@@ -300,7 +300,7 @@ class Data_Preprocess_Step_One:
                              params={"accessToken":valid_key_accestoken,
                                      "year":2021,
                                      "adm_cd":final_region_code,
-                                     "low_search":0})
+                                     "low_search":0},verify=False)
                 if worker_result.status_code == 200:
                     worker_result_text = json.loads(worker_result.text)["result"]
                     self.public_StatisticsKorea_new = worker_result_text[0]

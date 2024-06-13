@@ -1,3 +1,18 @@
+Coordinate_Setting: # 좌표 변환 (WGS84 => KATEC)
+  KATEC:
+    proj: tmerc
+    lat_0: 38N
+    lon_0: 128E
+    ellps: bessel
+    x_0: 400000 
+    y_0: 600000
+    k: 0.9999
+    units: m
+    towgs84: -115.80,474.99,674.11,1.16,-2.31,-1.63,6.43
+  WGS84:
+    proj: latlong
+    datum: WGS84
+    ellps: WGS84
 Origin_Data: # 최초 데이터 읽어오는 키-Value 쌍
   dict_value: # 별도 레이블링이 없이 List Parsing이 필요한 데이터
     - residentialHousehold # 주거세대 / GRID 단위 + 아파트,연립빌라,단독주택,오피스텔원룸등
@@ -64,18 +79,3 @@ Origin_Data: # 최초 데이터 읽어오는 키-Value 쌍
     - ugpsOvpsDistance
     - busSttnDistance
     - bslnCnt
-Coordinate_Setting: # 좌표 변환 (WGS84 => KATEC)
-  KATEC:
-    proj: tmerc
-    lat_0: 38N
-    lon_0: 128E
-    ellps: bessel
-    x_0: 400000 
-    y_0: 600000
-    k: 0.9999
-    units: m
-    towgs84: -115.80,474.99,674.11,1.16,-2.31,-1.63,6.43
-  WGS84:
-    proj: latlong
-    datum: WGS84
-    ellps: WGS84

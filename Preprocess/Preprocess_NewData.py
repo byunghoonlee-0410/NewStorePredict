@@ -12,21 +12,6 @@ with open(r'./config_preprocess.yaml','r',encoding='utf-8') as f:
 
 class preprocess_Origin():
     def __init__(self,
-                 dict_Reginal_overview, # 지역 개요 : 사전
-                 dict_Location_type, # 입지유형 : 사전
-                 df_residentialHousehold, # 주거세대 :데이터프레임
-                 df_passRate, # 통과율 : 데이터프레임
-                 df_backFacilWorker, # 배후시설 근무인 : 데이터프레임
-                 df_passerBy, # 통행인 : 데이터프레임
-                 dict_Store_detail, # 점포세부 : 사전
-                 df_competition_Store, # 경쟁점 점포 : 데이터프레임
-                 APT_result_old, # 아파트 결과 과거 : 데이터프레임 
-                 bus_result_old, # 버스 결과 과거 : 데이터프레임
-                 pop_result_old, # 인구추정 결과 과거 : 데이터프레임
-                 school_result_old, # 학교 결과 과거 : 데이터프레임
-                 subway_result_old, #지하철 결과 과거 : 데이터프레임
-                train_result_old, # 열차 결과 과거 : 데이터프레임
-                store_result_old, # 주변상권 결과 과거 : 데이터프레임
                 keyword_result, # 키워드 검색 결과 신규 : 데이터프레임
                 apt_result_new, # 아파트 검색 결과 신규 : 데이터프레임
                 pop_result_new, # 인구 검색 결과 신규 : 사전
@@ -36,21 +21,6 @@ class preprocess_Origin():
                 df_bus_new, # 버스 승하차인구 결과 신규 : 데이터프레임
                 df_subway_new # 지하철 승하차인구 결과 신규 : 데이터프레임
                  ):
-        self.df_Reginal_overview = pd.DataFrame(dict_Reginal_overview,index=[0])
-        self.df_Location_type = pd.DataFrame(dict_Location_type,index=[0])
-        self.df_residentialHousehold = df_residentialHousehold
-        self.df_passRate = df_passRate
-        self.df_backFacilWorker = df_backFacilWorker
-        self.df_passerBy = df_passerBy
-        self.df_Store_detail = pd.DataFrame(dict_Store_detail,index=[0])
-        self.df_competition_Store = df_competition_Store
-        self.df_APT_result_old = APT_result_old
-        self.df_bus_result_old = bus_result_old
-        self.df_pop_result_old = pop_result_old
-        self.df_school_result_old = school_result_old
-        self.df_subway_result_old = subway_result_old
-        self.df_train_result_old = train_result_old
-        self.df_store_result_old = store_result_old
         self.df_keyword_result = keyword_result
         self.df_apt_result_new = apt_result_new
         self.df_pop_result_new = pd.DataFrame(pop_result_new,index=[0])
@@ -80,7 +50,7 @@ class preprocess_Origin():
         # index를 variable로 생성함
         self.final_df_residentialHousehold  = self.df_residentialHousehold.T.reset_index(drop=True)[_cfg_preprocess["residentialHousehold_columns"]]
         # 데이터프레임 전치 후 데이터 최종 정리
-        print(self.final_df_residentialHousehold)
+        # print(self.final_df_residentialHousehold)
         
     def passRate_PreProcess(self):
         # 통과율 관련 데이터프레임화
@@ -106,6 +76,7 @@ class preprocess_Origin():
         # 인덱스 설정 (Name 기준)
         self.Final_df_backFacilWorker = self.df_backFacilWorker.T.reset_index(drop=True)[_cfg_preprocess["backfacilworker_columns"]]
         # 데이터 프레임 전치 후 인덱스 정리
+    
     
     def passCnt_PreProcess(self):
         # 통행인 데이터 데이터프레임화
@@ -158,12 +129,11 @@ class preprocess_Origin():
     def Origin_Table_RFC(self):
         # RFC 입력데이터 데이터프레임화
         self.Final_df_RFC = pd.concat([self.df_Reginal_overview,
-        self.df_residentialHousehold,
-        self.df_passRate,
-        self.df_backFacilWorker,
+        self.final_df_residentialHousehold,
+        self.final_df_passRate,
+        self.Final_df_backFacilWorker,
         self.df_passerBy_New,
         self.df_competitionStore_Final],axis=1)
-        print(self.Final_df_RFC)
         
     def __call__(self):
         self.ResidentialHousehold_PreoProcess()
@@ -172,3 +142,5 @@ class preprocess_Origin():
         self.passCnt_PreProcess()
         self.Competition_Store()
         self.Origin_Table_RFC()
+        return self.Final_df_RFC
+
