@@ -109,6 +109,7 @@ class Origin_Data_Merge:
             self.df_Store_detail[excluded_col] = None
         except:
             pass
+        
     def Competition_Store(self):
         try:
             self.df_competition_Store = DataPullJsonToPandas(self.json_data,"competitionStore")

@@ -252,3 +252,6 @@ sideRoadOnewayYn:
 strInotOstcYn:
 - Y
 - N
+Sim_Origin:
+  SimilarityOpenmate: [0,0,0,0,0]
+  Sales: [0,0,0,0,0]

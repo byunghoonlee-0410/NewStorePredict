@@ -64,6 +64,7 @@ Convert_Sido:
   울산광역시: 울산
   경상남도: 경남
   제주특별자치도: 제주
+  전북특별자치도: 전북
 BusStation_SubwayStationCode:
   서울:
     tcboIdSttn: 08%2C11

@@ -2,7 +2,7 @@ from typing import Any
 import pandas as pd
 import numpy as np
 import yaml
-from sklearn.preprocessing import OneHotEncoder
+from sklearn.preprocessing import OneHotEncoder, StandardScaler
 
 pd.options.mode.copy_on_write = True
 pd.set_option('future.no_silent_downcasting', True)
@@ -209,33 +209,36 @@ class preprocess_Origin():
         output : 유사점 상위 5개 지점 일평균 매출액 (천원 단위) + 유사도 수준 (클수록 유사한 수준이 높음)
         기존점포들에 대한 정보는 AWS 내 코드로 작성되어있음 (유사점의 경우, 기존점포들을 활용하여 진행)
         """
-        Df_SimillityStore = pd.read_parquet(r'./Data/SimilarityTable/sim_store.parquet').reset_index() # 기존 점포 오픈메이트 데이터 불러오기
-        Df_SimillityStore.rename(columns={"index":"crnt_str_nm","origin_bizpl_cd":"str_distn_cd"},inplace=True) #데이터 칼럼 정렬
-        Df_preprocess = Input[0].copy() #input 데이터 카피
-        error_code = Input[1] # 에러 코드 
+        
+        Df_preprocess = self.df_test_final.copy() #input 데이터 카피
         Df_preprocess.reset_index(inplace=True) # Data Index 및 칼럼에 대한 정렬
         Df_preprocess.rename(columns={"rlestCd":"str_distn_cd","rlestNm":"crnt_str_nm"},inplace=True) # 칼럼 명칭 재정의
         Df_preprocess.set_index(["str_distn_cd","crnt_str_nm"],inplace=True) # 인덱스 정의
         
-        #기존 지점이있을경우 삭제로직 (기존 점포 삭제 로직)
+        Df_SimillityStore = pd.read_parquet(r'./Data/SimilarityTable/sim_store.parquet').reset_index() # 기존 점포 오픈메이트 데이터 불러오기
+        Df_SimillityStore.rename(columns={"index":"crnt_str_nm","origin_bizpl_cd":"str_distn_cd"},inplace=True) #데이터 칼럼 정렬
         Df_SimillityStore = Df_SimillityStore.loc[~Df_SimillityStore["crnt_str_nm"].str.contains(Df_preprocess.index.values[0][1])]
         Df_SimillityStore.set_index(["str_distn_cd","crnt_str_nm"],inplace=True) 
+
+        #기존 지점이있을경우 삭제로직 (기존 점포 삭제 로직)
         
         # 두 데이터프레임 간 데이터 칼럼 맞추기 (유사점 점포 데이터 기준)
         Df_compare,Df_origin = Df_SimillityStore.drop(columns=["average_amt"]).align(Df_preprocess,join="left",axis=1)
+        
         # 오픈메이트 데이터가 모두 0인값 제외 (매핑되는 데이터 없음 // 일반입지 점포 기준으로 작업하므로 이에따라 0인 데이터들을 삭제)
         Df_compare = Df_compare.loc[Df_compare.sum(axis=1)!=0]
+        
         # 신규점포에 대한 누락값 0으로 채우기
         Df_origin = Df_origin.fillna(0)
         
         # 2023년 9월 26일 업데이트
         # 오리진 데이터의 각 데이터들이 모두 0일경우 에러 코드 처리 진행 
-        if Df_origin.sum(axis=1).values!=0: 
-            pass
-        elif Df_origin.sum(axis=1).values==0: 
-            error_code = '924'
-            Df_Top5_Sim = pd.DataFrame(_cfg["Sim_Origin"])
-            return [Df_Top5_Sim,error_code]
+        # if Df_origin.sum(axis=1).values!=0: 
+        #     pass
+        # elif Df_origin.sum(axis=1).values==0: 
+        #     error_code = '924'
+        #     Df_Top5_Sim = pd.DataFrame(_cfg_preprocess["Sim_Origin"])
+        #     return [Df_Top5_Sim,error_code]
         
         # 모집단[편의점 전체점포]에 대한 오픈 메이트 데이터를 기준으로, 데이터를 정규화 진행
         scaler = StandardScaler()
@@ -245,10 +248,13 @@ class preprocess_Origin():
         new_data = pd.DataFrame(new_data).sort_values(by=0,ascending=False).head(10) # 유사도 기반 데이터 sorting (순위)
         new_data.columns = ["SimilarityOpenmate"] # 최종 데이터 칼럼 정의
         Top5_Info = Df_SimillityStore.loc[new_data.index,"average_amt"] # 유사점 상위 10개 점포 평균 매출액 추출
-        Df_Top5_Sim = pd.concat([new_data,Top5_Info],axis=1) # 유사점 테이블 + 신규 점포 데이터 콘캣
-        Df_Top5_Sim.columns=["SimilarityOpenmate","Sales"] # 칼럼 정의 (유사점 점포 제공용)
-        Df_Top5_Sim["Sales"] = Df_Top5_Sim["Sales"]/1000 # 최종 판매액 1000원단위로 환산
-        return [Df_Top5_Sim,error_code]
+        self.Df_Top5_Sim = pd.concat([new_data,Top5_Info],axis=1) # 유사점 테이블 + 신규 점포 데이터 콘캣
+        self.Df_Top5_Sim.columns=["SimilarityOpenmate","Sales"] # 칼럼 정의 (유사점 점포 제공용)
+        self.Df_Top5_Sim["Sales"] = self.Df_Top5_Sim["Sales"]/1000 # 최종 판매액 1000원단위로 환산
+        
+    
+    def Scaling_Old_Data(self):
+        pass
 
     def __call__(self):
         self.ResidentialHousehold_PreoProcess()
@@ -258,5 +264,6 @@ class preprocess_Origin():
         self.Competition_Store()
         self.Origin_Table_RFC()
         self.PreProcess_originData()
-        return self.Final_df_old
+        self.Find_Similility_Store()
+        return self.Final_df_old,self.Df_Top5_Sim
 
