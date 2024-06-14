@@ -1,4 +1,5 @@
 import pandas as pd
+import os
 
 def AA_Test(args):
     a,b,c,d,e = args[0],args[1],args[2],args[3],args[4]
@@ -7,9 +8,10 @@ def AA_Test(args):
     df_subway_new.replace("조회된 조건에 데이터가 없습니다.",0,inplace=True)
     df_subway_new = df_subway_new.sum(axis=0).to_frame().T
     df_subway_new.index = [e]
-    with open("./test_bus.csv","a",encoding="utf-8") as f:
-        save_name_df = f"{df_subway_new.to_dict(orient="index")},\n"
-        f.write(save_name_df)
+    if not os.path.exists(r"./test_bus.csv"):
+        df_subway_new.to_csv(r"./test_bus.csv",index=True,mode="w")
+    else:
+        df_subway_new.to_csv(r"./test_bus.csv",index=True,mode="a",header=False)
     with open("./test_bus_url.csv","a",encoding="utf-8") as ff:
         save_name = str({e:traffic_card_pop_url})
         save_name_final = save_name+",\n"
