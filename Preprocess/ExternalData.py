@@ -377,8 +377,7 @@ class Data_Preprocess_Step_One:
         """
         지하철 인구 탐색
         """
-        self.df_subway_new = pd.DataFrame(_cfg_columns["subway_result_new"],index=[0])
-        subway_search_df = pd.read_csv(r"./Data/NewData/Subway_search.csv")
+        subway_search_df = pd.read_csv(r"./Data/NewData/Subway_Pop_Final.csv")
         subway_search_df["distance"] = np.sqrt((subway_search_df["x_axis"] - self.x_axis)**2 + (subway_search_df["y_axis"] - self.y_axis)**2)
         final_df = subway_search_df.loc[subway_search_df["distance"]<=self.dist]
         if len(final_df) > 0: 
