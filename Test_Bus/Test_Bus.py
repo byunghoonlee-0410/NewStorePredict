@@ -8,7 +8,7 @@ def AA_Test(args):
     df_subway_new = df_subway_new.sum(axis=0).to_frame().T
     df_subway_new.index = [e]
     with open("./test_bus.csv","a",encoding="utf-8") as f:
-        save_name_df = f"{df_subway_new.to_dict()},\n"
+        save_name_df = f"{df_subway_new.to_dict(orient="index")},\n"
         f.write(save_name_df)
     with open("./test_bus_url.csv","a",encoding="utf-8") as ff:
         save_name = str({e:traffic_card_pop_url})
