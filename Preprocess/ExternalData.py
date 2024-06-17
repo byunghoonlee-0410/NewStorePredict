@@ -354,40 +354,44 @@ class Data_Preprocess_Step_One:
         """
         버스 인구 탐색
         """
-        self.df_bus_new = pd.DataFrame(_cfg_columns["bus_result_new"],index=[0])
-        init_condition = _cfg_API["BusStation_SubwayStationCode"][self.addr_1]
-        self.tcboIdSttn = init_condition["tcboIdSttn"]
-        self.excclcAreaCdSttn = init_condition["excclcAreaCdSttn"]
-        bus_search_df = pd.read_csv(r"./Data/NewData/bus_axis_search.csv")
-        bus_search_df["distance"] = np.sqrt((bus_search_df["x_axis"] - self.x_axis)**2 + (bus_search_df["y_axis"] - self.y_axis)**2)
-        final_df = bus_search_df.loc[bus_search_df["distance"]<=self.dist]
-        bus_find_pop_df = pd.read_csv(r"./Data/NewData/search_busstation_step2.csv")
-        if len(final_df) > 0: 
-            final_df.drop_duplicates("정류장명",inplace=True)
-            fianl_search_df = final_df.merge(bus_find_pop_df,how="left",left_on=["정류장명","도시코드"],right_on=["sttnNm","SidoCode"])
-            sttnId = "%2C".join(map(str,fianl_search_df["sttnId"].to_list()))
-            self.sttnSggCd = "%2C".join(map(str,fianl_search_df["sggCd"].to_list()))
-            traffic_card_pop_url = f"https://stcis.go.kr/pivotIndi/indicatorAjax.do?indiCd=Z01710&siteGb=P&indiNm=1234&searchDateGubun=2&searchFromYear=2023&searchToYear=2023&searchFromMonth=2023-04&searchToMonth=2023-04&searchFromDay=2024-02-25&searchFromDayDD=20240225&searchToDay=2024-02-25&zoneSd=&zoneSgg=&zoneEmd=&zoneDstrct=&selectZoneSd=&selectZoneSgg=&tcboId=&excclcAreaCd=&routeId=&routeSdCd=&routeSggCd=&tcboIdSttn={self.tcboIdSttn}&excclcAreaCdSttn={self.excclcAreaCdSttn}&sttnId={sttnId}&sttnIdGrp=&sttnSdCd=&sttnSggCd={self.sttnSggCd}&searchODAreaGubun=&searchODAreaGubun_2=&rdStgptSel=Y&searchStgptZoneSd=&searchStgptZoneSgg=&searchStgptZoneEmd=&rdAlocSel=Y&searchAlocZoneSd=&searchAlocZoneSgg=&searchAlocZoneEmd=&pgngYn=N&daybyTblNm=DM_RUTBY_USECNT_T&mnbyTblNm=DM_MMBY_RUTBY_USECNT_T&yrbyTblNm=&dstrctTblNm=&mnbyDstrctTblNm=&yrbyDstrctTblNm="
-            df_bus_new = pd.read_html(traffic_card_pop_url,encoding="utf-8")[-1]
-            df_bus_new.replace("조회된 조건에 데이터가 없습니다.",0,inplace=True)
-            df_bus_new.columns = _cfg_columns["bus_result_new"].keys()
-            self.df_bus_new = df_bus_new.sum(axis=0).to_frame().T
+        # 명칭으로 검색하는 방법에 대한 고민 필요...
+        # 괄호를 없애거나 or 뒤에 번호가 적혀있는 정류장들이 있어서 방법에 대해 고민이 필요함
+        # 내가 보기에는 괄호없애기 + 뒤에 번호 없애기 + 지역명 맞추기 정도가 베스트일듯?
         
+        df_bus_new = pd.DataFrame(_cfg_columns["bus_result_new"],index=[0])
+        df_search_bus_station = pd.read_csv(r"./Data/NewData/Bus_LongLat_Search_Final.csv",index_col=0)
+        df_search_pop = pd.read_csv(r"./Data/NewData/Bus_Pop_Final.csv",index_col=0)
+        df_search_bus_station["distance"] = np.sqrt((df_search_bus_station["x_axis"]-self.x_axis)**2 + (df_search_bus_station["y_axis"]-self.y_axis)**2)
+        final_search_bus_station = df_search_bus_station.loc[df_search_bus_station["distance"] <= self.dist,["정류장명","depth1"]]
+        if len(final_search_bus_station) == 0:
+            self.df_bus_new = df_bus_new
+        else:
+            station_nm_duplicate = final_search_bus_station["정류장명"].value_counts()
+            station_nm_duplicate_double = final_search_bus_station.loc[station_nm_duplicate[station_nm_duplicate>=2].index.to_list(),["sttnNm","depth1"]]# 동일 명칭일 경우, 합계에서 2로 나눔
+            station_nm_duplicate_single = final_search_bus_station.loc[station_nm_duplicate[station_nm_duplicate==1].index.to_list(),["sttnNm","depth1"]] # 단일 명칭일 경우, 그대로 사용
+            df_final_search_single = df_search_pop.loc[(df_search_pop["sttnNm"].str.contains("|".join(station_nm_duplicate_single["sttnNm"])))&(df_search_pop["sttnNm"].isin(station_nm_duplicate_single["depth1"]))]
+            df_final_search_single_final = df_final_search_single[[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47]].sum(axis=1)
+            if len(station_nm_duplicate_double) >= 2:
+                double_list = station_nm_duplicate_double.drop_duplicates()
+                df_final_search_double = df_search_pop.loc[(df_search_pop["sttnNm"].isin(double_list["sttnNm"]))&(df_search_pop["sttnNm"].isin(double_list["depth1"]))]
+                df_final_search_double_final = df_final_search_double[[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47]].sum(axis=1)
+                df_final = pd.concat([df_final_search_single_final,df_final_search_double_final],axis=1)
+                self.df_bus_new = df_final.sum(axis=1)
+            else:
+                self.df_bus_new = df_final_search_single_final[[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47]].sum(axis=1)
+    
     def Trafficcard_subway(self):
         """
         지하철 인구 탐색
         """
+        df_subway_new = pd.DataFrame(_cfg_columns["subway_result_new"],index=[0])
         subway_search_df = pd.read_csv(r"./Data/NewData/Subway_Pop_Final.csv")
         subway_search_df["distance"] = np.sqrt((subway_search_df["x_axis"] - self.x_axis)**2 + (subway_search_df["y_axis"] - self.y_axis)**2)
         final_df = subway_search_df.loc[subway_search_df["distance"]<=self.dist]
-        if len(final_df) > 0: 
-            final_df.drop_duplicates("sttnnm",inplace=True)
-            sttnId = "%2C".join(map(str,final_df["sttnId"].to_list()))
-            traffic_card_pop_url = f"https://stcis.go.kr/pivotIndi/indicatorAjax.do?indiCd=Z01710&siteGb=P&indiNm=1234&searchDateGubun=2&searchFromYear=2023&searchToYear=2023&searchFromMonth=2023-04&searchToMonth=2023-04&searchFromDay=2024-02-25&searchFromDayDD=20240225&searchToDay=2024-02-25&zoneSd=&zoneSgg=&zoneEmd=&zoneDstrct=&selectZoneSd=&selectZoneSgg=&tcboId=&excclcAreaCd=&routeId=&routeSdCd=&routeSggCd=&tcboIdSttn={self.tcboIdSttn}&excclcAreaCdSttn={self.excclcAreaCdSttn}&sttnId={sttnId}&sttnIdGrp=&sttnSdCd=&sttnSggCd={self.sttnSggCd}&searchODAreaGubun=&searchODAreaGubun_2=&rdStgptSel=Y&searchStgptZoneSd=&searchStgptZoneSgg=&searchStgptZoneEmd=&rdAlocSel=Y&searchAlocZoneSd=&searchAlocZoneSgg=&searchAlocZoneEmd=&pgngYn=N&daybyTblNm=DM_RUTBY_USECNT_T&mnbyTblNm=DM_MMBY_RUTBY_USECNT_T&yrbyTblNm=&dstrctTblNm=&mnbyDstrctTblNm=&yrbyDstrctTblNm="
-            df_subway_new = pd.read_html(traffic_card_pop_url,encoding="utf-8")[-1]
-            df_subway_new.replace("조회된 조건에 데이터가 없습니다.",0,inplace=True)
-            df_subway_new.columns = _cfg_columns["bus_result_new"].keys()
-            self.df_subway_new = df_subway_new.sum(axis=0).to_frame().T
+        if len(final_df) ==0:
+            self.df_subway_new = df_subway_new
+        else:
+            self.df_subway_new = final_df[[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47]].sum(axis=1)
 
     def __call__(self):
         # try:

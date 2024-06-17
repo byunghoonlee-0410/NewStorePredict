@@ -10,7 +10,17 @@ global _cfg_preprocess
 with open(r'./config_preprocess.yaml','r',encoding='utf-8') as f:
     _cfg_preprocess = yaml.load(f,Loader=yaml.FullLoader)
 
-class preprocess_Origin():
+class preprocess_NewData():
+    """
+    Origin Data 와 다르게 2차 데이터들을 활용하여 데이터를 전처리함
+    인풋 데이터는 각 주석을 확인하면 됨
+    변수 통합
+    대중교통 승하차 인구 => 시간대별 합계로 변환
+    학교데이터 => 학생수, 교원 수 등을 초중고, 유아 등의 합계로 변환
+    인구 데이터 => 나이 구간화 + 빌라,아파트,단독주택 유형으로 합계
+    스케일링 진행
+    Standardscaler Scaling 진행
+    """
     def __init__(self,
                 keyword_result, # 키워드 검색 결과 신규 : 데이터프레임
                 apt_result_new, # 아파트 검색 결과 신규 : 데이터프레임
@@ -29,15 +39,22 @@ class preprocess_Origin():
         self.df_final_seg_result = pd.DataFrame(final_seg_result,index=[0])
         self.df_bus_new = df_bus_new
         self.df_subway_new = df_subway_new
+        self.new_data_concat = pd.concat(self.df_keyword_result,
+                                         self.df_apt_result_new,
+                                         self.df_pop_result_new,
+                                         self.df_public_StatisticsKorea_new,
+                                         self.df_school_new,
+                                         self.df_final_seg_result,
+                                         self.df_bus_new,
+                                         self.df_subway_new
+                                         )
         
-    def Keyword_Preprocess(self):
-        """
-        신규 키워드 검색 데이터 전처리용
-        """
-        print(self.df_keyword_result)
+    def preprocess_total_data(self):
+        pass
+        
         
     def __call__(self):
-        self.Keyword_Preprocess()
+        self.preprocess_total_data()
 
-        return self.Final_df_RFC
+        return self.new_data_concat
 

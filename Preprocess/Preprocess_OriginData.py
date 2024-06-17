@@ -3,6 +3,7 @@ import pandas as pd
 import numpy as np
 import yaml
 from sklearn.preprocessing import OneHotEncoder, StandardScaler
+import pickle
 
 pd.options.mode.copy_on_write = True
 pd.set_option('future.no_silent_downcasting', True)
@@ -12,6 +13,11 @@ with open(r'./config_preprocess.yaml','r',encoding='utf-8') as f:
     _cfg_preprocess = yaml.load(f,Loader=yaml.FullLoader)
 
 class preprocess_Origin():
+    """
+    해당 클래스는 1차 개발용도에서 활용하였던 데이터를 전처리하는 클래스
+    초기 개발 당시 RFC + 오픈메이트 일부 데이터들을 활용하여 데이터를 사용함
+    데이터 전처리는 변수 통합 + 경쟁점 데이터 활용 + 표준화 스케일링 (StandardScaler 활용)
+    """
     def __init__(self,
                  df_Reginal_overview, # 지역 개요 : 사전
                  df_Location_type, # 입지유형 : 사전
@@ -28,14 +34,6 @@ class preprocess_Origin():
                  subway_result_old, #지하철 결과 과거 : 데이터프레임
                 train_result_old, # 열차 결과 과거 : 데이터프레임
                 store_result_old, # 주변상권 결과 과거 : 데이터프레임
-                keyword_result, # 키워드 검색 결과 신규 : 데이터프레임
-                apt_result_new, # 아파트 검색 결과 신규 : 데이터프레임
-                pop_result_new, # 인구 검색 결과 신규 : 사전
-                public_StatisticsKorea_new, # 지역구 정보 : 사전
-                school_new, # 학교 결과 신규 : 사전
-                final_seg_result, # 세그먼트 결과 신규 : 사전
-                df_bus_new, # 버스 승하차인구 결과 신규 : 데이터프레임
-                df_subway_new # 지하철 승하차인구 결과 신규 : 데이터프레임
                  ):
         self.df_Reginal_overview_old = df_Reginal_overview
         self.df_Location_type_old = df_Location_type
@@ -52,14 +50,6 @@ class preprocess_Origin():
         self.df_subway_result_old = subway_result_old
         self.df_train_result_old = train_result_old
         self.df_store_result_old = store_result_old
-        self.df_keyword_result_new = keyword_result
-        self.df_apt_result_new = apt_result_new
-        self.df_pop_result_new = pd.DataFrame(pop_result_new,index=[0])
-        self.df_public_StatisticsKorea_new = pd.DataFrame(public_StatisticsKorea_new,index=[0])
-        self.df_school_new = pd.DataFrame(school_new,index=[])
-        self.df_final_seg_result_new = pd.DataFrame(final_seg_result,index=[0])
-        self.df_bus_new = df_bus_new
-        self.df_subway_new = df_subway_new
 
     def ResidentialHousehold_PreoProcess(self):
         """
@@ -160,6 +150,7 @@ class preprocess_Origin():
     def Origin_Table_RFC(self):
         # 데이터셋을 Concat 하여, 다음 절차로 넘기기 위한 작업
         self.Final_df_old = pd.concat([self.df_Reginal_overview_old,
+                                       self.df_Location_type_old,
         self.final_df_residentialHousehold_old_sum_final,
         self.final_df_passRate,
         self.Final_df_backFacilWorker_grouped_final,
@@ -200,8 +191,7 @@ class preprocess_Origin():
         # 최종 데이터 프레임화
         drop_list = _cfg_preprocess["encoder_list1"] + _cfg_preprocess["fillna_YN"]
         self.df_test_final = pd.concat([self.Final_df_old.drop(columns=drop_list),df_test_df_corr_ohe,df_test_df_corr_ohe_2],axis=1)
-        print(self.df_test_final)
-        
+
     def Find_Similility_Store(self):
         """
         input : Df_preprocess 
@@ -244,17 +234,31 @@ class preprocess_Origin():
         scaler = StandardScaler()
         Df_compare_scale = pd.DataFrame(scaler.fit_transform(Df_compare),index=Df_compare.index,columns=Df_compare.columns) # 유사점 비교용 데이터 스케일링
         Df_origin_scale = pd.DataFrame(scaler.transform(Df_origin),index=Df_origin.index,columns=Df_origin.columns) # 입력 점포 데이터 스케일링
-        new_data = 1/np.sqrt(np.round(((Df_compare_scale-Df_origin_scale.values).fillna(0)**2).sum(axis=1),2)) # 유사도 계산
+        new_data = 1/np.sqrt(np.round(((Df_compare_scale-Df_origin_scale.values).fillna(0)**2).sum(axis=1),2)) # 유사도 계산 (0을 제외하기위한 역수 계산)
         new_data = pd.DataFrame(new_data).sort_values(by=0,ascending=False).head(10) # 유사도 기반 데이터 sorting (순위)
         new_data.columns = ["SimilarityOpenmate"] # 최종 데이터 칼럼 정의
         Top5_Info = Df_SimillityStore.loc[new_data.index,"average_amt"] # 유사점 상위 10개 점포 평균 매출액 추출
         self.Df_Top5_Sim = pd.concat([new_data,Top5_Info],axis=1) # 유사점 테이블 + 신규 점포 데이터 콘캣
         self.Df_Top5_Sim.columns=["SimilarityOpenmate","Sales"] # 칼럼 정의 (유사점 점포 제공용)
         self.Df_Top5_Sim["Sales"] = self.Df_Top5_Sim["Sales"]/1000 # 최종 판매액 1000원단위로 환산
-        
+        self.df_test_final["SimStoreMean"] = self.Df_Top5_Sim["Sales"].mean()
+        # 유사점 10개 점포 평균값
+        self.df_test_final["SimStoreMax"] = self.Df_Top5_Sim["Sales"].max()
+        # 유사점 최대값
+        self.df_test_final["SimStoreMin"] = self.Df_Top5_Sim["Sales"].min()
+    
+    @staticmethod
+    def load_model(filename):
+        """
+        데이터 스케일링 모델 로딩
+        """
+        load_path = filename
+        return pickle.load(open(load_path,"rb"))
     
     def Scaling_Old_Data(self):
-        pass
+        # 데이터 스케일링 진행
+        scaler = self.load_model(r"./Models/Preprocessing/S_Scaler.pkl")
+        self.Df_Final_result_order_scaler = pd.DataFrame(scaler.transform(self.df_test_final),index = self.df_test_final.index, columns = self.df_test_final.columns)
 
     def __call__(self):
         self.ResidentialHousehold_PreoProcess()
@@ -265,5 +269,5 @@ class preprocess_Origin():
         self.Origin_Table_RFC()
         self.PreProcess_originData()
         self.Find_Similility_Store()
-        return self.Final_df_old,self.Df_Top5_Sim
+        return self.Df_Final_result_order_scaler,self.Df_Top5_Sim
 
