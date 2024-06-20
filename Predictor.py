@@ -1,23 +1,32 @@
 import pandas as pd
-import pickle
 import warnings
 import yaml
+from Preprocess.OriginData import Data_OriginData
+from Preprocess.ExternalData import Data_ExternalData
+from Preprocess.Preprocess_OriginData import preprocess_Origin
+from Preprocess.Preprocess_NewData import preprocess_NewData
+import joblib
 
 warnings.filterwarnings('ignore')
 
-global _cfg
-with open(r'config.yaml','r',encoding='utf-8') as f:
-    _cfg = yaml.load(f,Loader=yaml.FullLoader)
+global _cfg_predictor
+with open(r'./config/config_predictor.yaml','r',encoding='utf-8') as f:
+    _cfg_predictor = yaml.load(f,Loader=yaml.FullLoader)
 
-def load_model(filename):
+for i in range(5):
+    globals()["SimilarStoreInfoList_{}".format(i+1)] = _cfg_predictor["SimilarStoreInfoList"]
+
+
+def model_load(filepath):
     """
     모델 불러오기
     """
-    load_path = filename
-    return pickle.load(open(load_path,"rb"))
+    # return load_model(filepath)
+    load_path = filepath
+    return joblib.load(open(load_path,"rb"))
     
 
-def predictor(model:dict,input:list) -> dict:
+def predictor(model,json) -> dict:
     """
     Input:
         models (list): machine learning model list
@@ -26,114 +35,55 @@ def predictor(model:dict,input:list) -> dict:
     Returns:
         dict: Json Body
     """
-    originDF = input[0]
-    simimilityDF = input[1]
-    ErrorCode = input[2]
-    positive_inf = float("inf")
-    if len(simimilityDF.loc[simimilityDF["SimilarityOpenmate"]==positive_inf]) > 0:
-        simimilityDF.loc[simimilityDF["SimilarityOpenmate"]==positive_inf,"SimilarityOpenmate"] = 99.999
-    else:
-        pass
-    # 에러 코드에 따라 결과값 변화 (900/901이 아닌경우 Error 및 0으로 리턴)
-    try:
-        if ErrorCode not in ['900','901']:
-            return_dict ={
-        "PredictErrorCode" : ErrorCode,
-        "rlestCd": 0,
-        "rlestNm": 0,
-        "SalesPredict" : 0,
-        "SalesPredict_Lower": 0,
-        "SalesPredict_Upper": 0,
-        "SimilarStoreInfoList":
-        [
-        { "StoreOriginCD" :0,
-            "StoreName": 0,
-            "Sales": 0,
-            "SimilarityOpenmate": 0},
-        { "StoreOriginCD" :0,
-            "StoreName": 0,
-            "Sales": 0,
-            "SimilarityOpenmate": 0},        
-        { "StoreOriginCD" :0,
-            "StoreName": 0,
-            "Sales": 0,
-            "SimilarityOpenmate": 0},        
-        { "StoreOriginCD" :0,
-            "StoreName": 0,
-            "Sales": 0,
-            "SimilarityOpenmate": 0},        
-        { "StoreOriginCD" :0,
-            "StoreName": 0,
-            "Sales": 0,
-            "SimilarityOpenmate": 0}
-        ]
-        }
-            return return_dict
+    result_dict = _cfg_predictor["return_dict"]
+    result_dict["SimilarStoreInfoList"] = [SimilarStoreInfoList_1,
+                                            SimilarStoreInfoList_2,
+                                            SimilarStoreInfoList_3,
+                                            SimilarStoreInfoList_4,
+                                            SimilarStoreInfoList_5]
+    
+    origin_data = Data_OriginData(json)
+    origin_data_list = origin_data()
+    extenal_data = Data_ExternalData(origin_data_list)
+    extenal_data_list = extenal_data()
+    if (isinstance(origin_data_list,str)) & (origin_data_list !="800"):
+        result_dict["errorCode"] = origin_data_list
+        return result_dict
+    elif (isinstance(origin_data_list,list))&(origin_data_list[0]=="800")&(isinstance(extenal_data_list,str))&(extenal_data_list!="800"):
+        result_dict["errorCode"] = extenal_data_list
+        return result_dict
+    elif (origin_data_list[0]=="800") & (extenal_data_list[0]=="800"):
+        rlestCd,rlestNm = origin_data_list[1]["rlestCd"],origin_data_list[1]["rlestNm"]
+        data_list = origin_data_list+extenal_data_list[1:]
+        preprocess_Origin_Data = preprocess_Origin(data_list)
+        preprocess_New_Data = preprocess_NewData(data_list)
+        preprocess_Origin_Data_list = preprocess_Origin_Data()
+        preprocess_New_Data_list = preprocess_New_Data()
+        if (isinstance(preprocess_Origin_Data_list,str))&(preprocess_Origin_Data_list != "800"):
+            result_dict["errorCode"] = preprocess_Origin_Data_list
+            return result_dict
+        elif ((isinstance(preprocess_Origin_Data_list,list)) & (preprocess_Origin_Data_list[0] == "800")) & ((isinstance(preprocess_New_Data_list,str)) & (str(preprocess_New_Data_list) != "800")):
+            result_dict["errorCode"] = preprocess_New_Data_list
+            return result_dict
+        elif (preprocess_Origin_Data_list[0] == "800") & (preprocess_New_Data_list[0] == "800"):
+            input_data = pd.concat([preprocess_Origin_Data_list[1],preprocess_New_Data_list[1]],axis=1)
+            simility_data = preprocess_Origin_Data_list[2].to_dict(orient="index")
+            predict_value = model.predict(input_data[_cfg_predictor["final_input_columns"]])
+            result_dict["errorCode"] = "800"
+            result_dict["rlestCd"] = rlestCd.values[0]
+            result_dict["rlestNm"] = rlestNm.values[0]
+            result_dict["SalesPredict"] = predict_value[0]
+            result_dict["SalesPredict_Lower"] = predict_value[0] * 0.9
+            result_dict["SalesPredict_Upper"] = predict_value[0] * 1.1
+            for i in simility_data.keys():
+                globals()["SimilarStoreInfoList_{}".format(i+1)] = simility_data[i]
+            result_dict["SimilarStoreInfoList"] =  [SimilarStoreInfoList_1,
+                                            SimilarStoreInfoList_2,
+                                            SimilarStoreInfoList_3,
+                                            SimilarStoreInfoList_4,
+                                            SimilarStoreInfoList_5]
+            return result_dict
         else:
-            Test_Set = pd.DataFrame({i: model[i].predict(originDF) for i in _cfg["model_list"]})
-            predict_value = model[_cfg["Final_model_list"][0]].predict(Test_Set)
-            return_dict ={
-            "PredictErrorCode" : ErrorCode,          # 코드 진행 중 에러코드 발생시 901 이상의 에러코드 발생
-            "rlestCd": originDF.index.values[0][0],  # 점포 코드
-            "rlestNm": originDF.index.values[0][1],  # 점포명
-            "SalesPredict" : round(predict_value[0],3),       # 예측값
-            "SalesPredict_Lower": round(predict_value[0] * 0.75,3),  # 예측값 최소
-            "SalesPredict_Upper": round(predict_value[0] * 1.15,3),  # 예측값 최대
-            "SimilarStoreInfoList":
-            [
-            { "StoreOriginCD" : simimilityDF.index.values[0][0],
-                "StoreName": simimilityDF.index.values[0][1],
-                "Sales": round(simimilityDF.iloc[0,1],3),
-                "SimilarityOpenmate": round(simimilityDF.iloc[0,0],3)},
-            { "StoreOriginCD" : simimilityDF.index.values[1][0],
-                "StoreName": simimilityDF.index.values[1][1],
-                "Sales": round(simimilityDF.iloc[1,1],3),
-                "SimilarityOpenmate": round(simimilityDF.iloc[1,0],3)},
-            { "StoreOriginCD" : simimilityDF.index.values[2][0],
-                "StoreName": simimilityDF.index.values[2][1],
-                "Sales": round(simimilityDF.iloc[2,1],3),
-                "SimilarityOpenmate": round(simimilityDF.iloc[2,0],3)},
-            { "StoreOriginCD" : simimilityDF.index.values[3][0],
-                "StoreName": simimilityDF.index.values[3][1],
-                "Sales": round(simimilityDF.iloc[3,1],3),
-                "SimilarityOpenmate": round(simimilityDF.iloc[3,0],3)},
-            { "StoreOriginCD" : simimilityDF.index.values[4][0],
-                "StoreName": simimilityDF.index.values[4][1],
-                "Sales": round(simimilityDF.iloc[4,1],3),
-                "SimilarityOpenmate": round(simimilityDF.iloc[4,0],3)}
-            ]
-            }
-            return return_dict
-    except:
-        return_dict ={
-        "PredictErrorCode" : '940',
-        "rlestCd": 0,
-        "rlestNm": 0,
-        "SalesPredict" : 0,
-        "SalesPredict_Lower": 0,
-        "SalesPredict_Upper": 0,
-        "SimilarStoreInfoList":
-        [
-        { "StoreOriginCD" :0,
-            "StoreName": 0,
-            "Sales": 0,
-            "SimilarityOpenmate": 0},
-        { "StoreOriginCD" :0,
-            "StoreName": 0,
-            "Sales": 0,
-            "SimilarityOpenmate": 0},        
-        { "StoreOriginCD" :0,
-            "StoreName": 0,
-            "Sales": 0,
-            "SimilarityOpenmate": 0},        
-        { "StoreOriginCD" :0,
-            "StoreName": 0,
-            "Sales": 0,
-            "SimilarityOpenmate": 0},        
-        { "StoreOriginCD" :0,
-            "StoreName": 0,
-            "Sales": 0,
-            "SimilarityOpenmate": 0}
-        ]
-        }
-        return return_dict
+            return result_dict
+    else:
+        return result_dict

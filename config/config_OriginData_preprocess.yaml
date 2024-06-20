@@ -1,0 +1,608 @@
+residentialHousehold_columns:
+  - hoshdCntCnt1_GRID1
+  - hoshdCntCnt1_GRIDALL
+  - hoshdCntCnt2_GRID1
+  - hoshdCntCnt2_GRIDALL
+  - hoshdCntCnt3_GRID1
+  - hoshdCntCnt3_GRIDALL
+  - hoshdCntCnt4_GRID1
+  - hoshdCntCnt4_GRIDALL
+pass_rate:
+  1 : 4
+  2 : 3
+  3 : 2
+  4 : 1
+  5 : 0
+backfacilworker_columns:
+  - backFacilWorker_GRID1_10_maleWrkrCnt
+  - backFacilWorker_GRID1_20_maleWrkrCnt
+  - backFacilWorker_GRID1_31_maleWrkrCnt
+  - backFacilWorker_GRID1_36_maleWrkrCnt
+  - backFacilWorker_GRID1_40_maleWrkrCnt
+  - backFacilWorker_GRID1_50_maleWrkrCnt
+  - backFacilWorker_GRID1_60_maleWrkrCnt
+  - backFacilWorker_GRIDALL_10_maleWrkrCnt
+  - backFacilWorker_GRIDALL_20_maleWrkrCnt
+  - backFacilWorker_GRIDALL_31_maleWrkrCnt
+  - backFacilWorker_GRIDALL_36_maleWrkrCnt
+  - backFacilWorker_GRIDALL_40_maleWrkrCnt
+  - backFacilWorker_GRIDALL_50_maleWrkrCnt
+  - backFacilWorker_GRIDALL_60_maleWrkrCnt
+  - backFacilWorker_GRID1_10_fmaleWrkrCnt
+  - backFacilWorker_GRID1_20_fmaleWrkrCnt
+  - backFacilWorker_GRID1_31_fmaleWrkrCnt
+  - backFacilWorker_GRID1_36_fmaleWrkrCnt
+  - backFacilWorker_GRID1_40_fmaleWrkrCnt
+  - backFacilWorker_GRID1_50_fmaleWrkrCnt
+  - backFacilWorker_GRID1_60_fmaleWrkrCnt
+  - backFacilWorker_GRIDALL_10_fmaleWrkrCnt
+  - backFacilWorker_GRIDALL_20_fmaleWrkrCnt
+  - backFacilWorker_GRIDALL_31_fmaleWrkrCnt
+  - backFacilWorker_GRIDALL_36_fmaleWrkrCnt
+  - backFacilWorker_GRIDALL_40_fmaleWrkrCnt
+  - backFacilWorker_GRIDALL_50_fmaleWrkrCnt
+  - backFacilWorker_GRIDALL_60_fmaleWrkrCnt
+passCnt_columns:
+  - passCnt1_0812
+  - passCnt1_1418
+  - passCnt1_2024
+  - passCnt2_0812
+  - passCnt2_1418
+  - passCnt2_2024
+  - passCnt3_0812
+  - passCnt3_1418
+  - passCnt3_2024
+  - passCnt4_0812
+  - passCnt4_1418
+  - passCnt4_2024
+  - passCnt5_0812
+  - passCnt5_1418
+  - passCnt5_2024
+  - passCnt6_0812
+  - passCnt6_1418
+  - passCnt6_2024
+df_competitionStore: # 경쟁점 정보 빈 데이터프레임 만들기
+  competitionStore_GRID1: 0
+  competitionStore_GRIDALL: 0
+  competitionStore_avgDdSalesAmt_10: 0
+  competitionStore_avgDdSalesAmt_20: 0
+  competitionStore_avgDdSalesAmt_30: 0
+  competitionStore_avgDdSalesAmt_40: 0
+  competitionStore_avgDdSalesAmt_61: 0
+  competitionStore_coNm_10: 0
+  competitionStore_coNm_20: 0
+  competitionStore_coNm_30: 0
+  competitionStore_coNm_40: 0
+  competitionStore_coNm_61: 0
+  competitionStore_excluSqmtExtent_10: 0
+  competitionStore_excluSqmtExtent_20: 0
+  competitionStore_excluSqmtExtent_30: 0
+  competitionStore_excluSqmtExtent_40: 0
+  competitionStore_excluSqmtExtent_61: 0
+Columns_Fillna: # 빈공간의 데이터를 채움 (Binary, String 등에 따라 변환)
+  float: 
+  - rlestDgre
+  - rlestIvstDt
+  - rlestPsnEmpNo
+  - rlestPsnEmpNm
+  - zipNo
+  - omtAdmdCd
+  - omtAdmdNm
+  - rlestStatCd
+  - rlestDtlStatCd
+  - rlestDtlStatNm
+  - salesPredHoshdCnt
+  - locationTypePcnt1
+  - locationTypePcnt2
+  - locationTypePcnt3
+  - locationTypePcnt4
+  - locationTypePcnt5
+  - locationTypePcnt6
+  - locationTypePcnt7
+  - ctsfCnt
+  - frontWndwWdth
+  - frontCtsfLength
+  - sideCtsfLength
+  - othCtsfLength
+  - frontSnbdLength
+  - sideSnbdLength
+  - othSnbdLength
+  - stairCnt
+  - stairHeigh
+  - roadGrdnt
+  - crswkDistance
+  - sbwyEntrDistance
+  - ugpsOvpsDistance
+  - busSttnDistance
+  - sdwkWdth
+  - sdwkSpdstWdth
+  - bslnCnt
+  - frontRoadTypeCd
+  - sideRoadTypeCd
+  - maxGen
+  - minGen
+  - maxTbco
+  - minTbco
+  - maxService
+  - minService
+  string:
+  - locChrctCd1
+  - locChrctCd2
+  - maketCd
+  binary:
+  - maketImmYn
+  - strSideIdleSpacYn
+  - strSideParkYn
+  - tbcoSalePosblYn
+  - prtrSnbdPosblYn
+  - prkPosblYn
+  - frontRoadOnewayYn
+  - sideRoadOnewayYn
+  - strInotOstcYn
+convert_address:
+    '강원': 'Gangwon'
+    '경기': 'Gyungi'
+    '경남': 'GyungNam'
+    '경북': 'GyungBuk'
+    '광주': 'Gwanju'
+    '대구': 'Daegu'
+    '대전': 'Daejeon'
+    '부산': 'Busan'
+    '서울': 'Seoul'
+    '세종': 'Sejong'
+    '울산': 'Ulsan'
+    '인천': 'Incheon'
+    '전남': 'JeonNam'
+    '전북': 'JeonBuk'
+    '제주': 'Jeju'
+    '충남': 'ChungNam'
+    '충북': 'ChungBuk'
+encoder_list1:
+- locChrctCd1
+- locChrctCd2
+- maketCd
+- Address
+locChrctCd1:
+- '01'
+- '02'
+- '03'
+- '04'
+- 'missing'
+locChrctCd2:
+- '01'
+- '02'
+- '03'
+- '04'
+- '05'
+- '06'
+- '07'
+- 'missing'
+maketCd:
+- A1
+- A2
+- A3
+- A4
+- B1
+- B2
+- B3
+- C1
+- C2
+- C3
+- D1
+- E1
+- missing
+Address:
+- Gangwon
+- Gyungi
+- GyungNam
+- GyungBuk
+- Gwanju
+- Daegu
+- Daejeon
+- Busan
+- Seoul
+- Sejong
+- Ulsan
+- Incheon
+- JeonNam
+- JeonBuk
+- Jeju
+- ChungNam
+- ChungBuk
+- missing
+fillna_missing:
+- locChrctCd1
+- locChrctCd2
+- maketCd
+- basicsAddr
+fillna_YN:
+- maketImmYn
+- strSideIdleSpacYn
+- strSideParkYn
+- tbcoSalePosblYn
+- prtrSnbdPosblYn 
+- prkPosblYn
+- frontRoadOnewayYn
+- sideRoadOnewayYn
+- strInotOstcYn
+maketImmYn:
+- Y
+- N
+strSideIdleSpacYn:
+- Y
+- N
+strSideParkYn:
+- Y
+- N
+tbcoSalePosblYn:
+- Y
+- N
+prtrSnbdPosblYn:
+- Y
+- N
+prkPosblYn:
+- Y
+- N
+frontRoadOnewayYn:
+- Y
+- N
+sideRoadOnewayYn:
+- Y
+- N
+strInotOstcYn:
+- Y
+- N
+Sim_Origin:
+  SimilarityOpenmate: [0,0,0,0,0]
+  Sales: [0,0,0,0,0]
+Final_Columns: # 유사점을 찾기 위한 최종 칼럼 목록
+  - APTGen
+  - Address_Busan
+  - Address_ChungBuk
+  - Address_ChungNam
+  - Address_Daegu
+  - Address_Daejeon
+  - Address_Gangwon
+  - Address_Gwanju
+  - Address_GyungBuk
+  - Address_GyungNam
+  - Address_Gyungi
+  - Address_Incheon
+  - Address_Jeju
+  - Address_JeonBuk
+  - Address_JeonNam
+  - Address_Sejong
+  - Address_Seoul
+  - Address_Ulsan
+  - Address_missing
+  - D01
+  - D02
+  - D03
+  - D04
+  - D05
+  - D06
+  - D07
+  - D08
+  - D09
+  - D10
+  - D11
+  - D12
+  - D13
+  - D14
+  - D15
+  - D16
+  - D17
+  - D18
+  - D19
+  - D20
+  - D21
+  - D22
+  - D23
+  - D24
+  - D25
+  - D26
+  - F01
+  - F02
+  - F03
+  - F04
+  - F05
+  - F06
+  - F07
+  - F08
+  - F09
+  - F11
+  - F12
+  - F13
+  - F14
+  - F15
+  - F16
+  - F17
+  - F18
+  - F19
+  - F20
+  - Gen3034
+  - Gen_20
+  - Gen_20Under
+  - Gen_30
+  - Gen_40
+  - Gen_Over50
+  - L01
+  - L03
+  - L04
+  - L05
+  - N01
+  - N02
+  - N03
+  - N04
+  - N05
+  - N07
+  - N08
+  - O01
+  - O02
+  - O03
+  - O04
+  - O05
+  - P01
+  - P02
+  - P03
+  - Q01
+  - Q02
+  - Q03
+  - Q04
+  - Q05
+  - Q06
+  - Q07
+  - Q08
+  - Q09
+  - Q10
+  - Q12
+  - Q13
+  - Q14
+  - Q15
+  - R01
+  - R02
+  - R03
+  - R04
+  - R05
+  - R06
+  - R07
+  - R08
+  - R09
+  - R10
+  - R13
+  - School_Count
+  - SimStoreMax
+  - SimStoreMean
+  - SimStoreMin
+  - Student_Count
+  - Subway_Passenger
+  - Subway_count
+  - backFacilWorker_GRID1_10_fmaleWrkrCnt
+  - backFacilWorker_GRID1_10_maleWrkrCnt
+  - backFacilWorker_GRID1_20_fmaleWrkrCnt
+  - backFacilWorker_GRID1_20_maleWrkrCnt
+  - backFacilWorker_GRID1_31_fmaleWrkrCnt
+  - backFacilWorker_GRID1_31_maleWrkrCnt
+  - backFacilWorker_GRID1_36_fmaleWrkrCnt
+  - backFacilWorker_GRID1_36_maleWrkrCnt
+  - backFacilWorker_GRID1_40_fmaleWrkrCnt
+  - backFacilWorker_GRID1_40_maleWrkrCnt
+  - backFacilWorker_GRID1_50_fmaleWrkrCnt
+  - backFacilWorker_GRID1_60_maleWrkrCnt
+  - backFacilWorker_GRIDALL_10_fmaleWrkrCnt
+  - backFacilWorker_GRIDALL_10_maleWrkrCnt
+  - backFacilWorker_GRIDALL_20_fmaleWrkrCnt
+  - backFacilWorker_GRIDALL_20_maleWrkrCnt
+  - backFacilWorker_GRIDALL_31_maleWrkrCnt
+  - backFacilWorker_GRIDALL_36_fmaleWrkrCnt
+  - backFacilWorker_GRIDALL_36_maleWrkrCnt
+  - backFacilWorker_GRIDALL_40_fmaleWrkrCnt
+  - backFacilWorker_GRIDALL_40_maleWrkrCnt
+  - backFacilWorker_GRIDALL_50_fmaleWrkrCnt
+  - backFacilWorker_GRIDALL_60_maleWrkrCnt
+  - bslnCnt
+  - busSttnDistance
+  - bus_count
+  - competitionStore_GRID1
+  - competitionStore_GRIDALL
+  - competitionStore_avgDdSalesAmt_10
+  - competitionStore_avgDdSalesAmt_20
+  - competitionStore_avgDdSalesAmt_30
+  - competitionStore_avgDdSalesAmt_40
+  - competitionStore_avgDdSalesAmt_61
+  - competitionStore_coNm_10
+  - competitionStore_coNm_20
+  - competitionStore_coNm_30
+  - competitionStore_coNm_40
+  - competitionStore_coNm_61
+  - competitionStore_excluSqmtExtent_10
+  - competitionStore_excluSqmtExtent_20
+  - competitionStore_excluSqmtExtent_30
+  - competitionStore_excluSqmtExtent_40
+  - competitionStore_excluSqmtExtent_61
+  - crswkDistance
+  - ctsfCnt
+  - excluExtent
+  - frontCtsfLength
+  - frontRoadOnewayYn_N
+  - frontRoadTypeCd
+  - frontSnbdLength
+  - frontWndwWdth
+  - hoshdCntCnt1_GRID1
+  - hoshdCntCnt1_GRIDALL
+  - hoshdCntCnt2_GRID1
+  - hoshdCntCnt2_GRIDALL
+  - hoshdCntCnt3_GRID1
+  - hoshdCntCnt3_GRIDALL
+  - hoshdCntCnt4_GRID1
+  - hoshdCntCnt4_GRIDALL
+  - locChrctCd1_01
+  - locChrctCd1_02
+  - locChrctCd1_03
+  - locChrctCd1_04
+  - locChrctCd1_missing
+  - locChrctCd2_01
+  - locChrctCd2_02
+  - locChrctCd2_03
+  - locChrctCd2_04
+  - locChrctCd2_05
+  - locChrctCd2_06
+  - locChrctCd2_07
+  - locChrctCd2_missing
+  - locationTypePcnt1
+  - locationTypePcnt2
+  - locationTypePcnt3
+  - locationTypePcnt4
+  - locationTypePcnt5
+  - locationTypePcnt6
+  - locationTypePcnt7
+  - maketCd_A1
+  - maketCd_A2
+  - maketCd_A3
+  - maketCd_A4
+  - maketCd_B1
+  - maketCd_B2
+  - maketCd_B3
+  - maketCd_C1
+  - maketCd_C2
+  - maketCd_C3
+  - maketCd_D1
+  - maketCd_E1
+  - maketCd_missing
+  - maketImmYn_N
+  - othCtsfLength
+  - othSnbdLength
+  - passCnt1_0812
+  - passCnt1_1418
+  - passCnt1_2024
+  - passCnt2_0812
+  - passCnt2_1418
+  - passCnt2_2024
+  - passCnt3_0812
+  - passCnt3_1418
+  - passCnt3_2024
+  - passCnt4_1418
+  - passCnt4_2024
+  - passCnt5_1418
+  - passCnt5_2024
+  - passCnt6_1418
+  - passCnt6_2024
+  - passRate_GRID1
+  - passRate_GRIDALL
+  - prkPosblYn_N
+  - prtrSnbdPosblYn_N
+  - roadGrdnt
+  - sbwyEntrDistance
+  - sdwkSpdstWdth
+  - sdwkWdth
+  - sideCtsfLength
+  - sideRoadOnewayYn_N
+  - sideRoadTypeCd
+  - sideSnbdLength
+  - stairCnt
+  - stairHeigh
+  - strInotOstcYn_N
+  - strSideIdleSpacYn_N
+  - strSideParkYn_N
+  - tbcoSalePosblYn_N
+  - train_count
+  - ugpsOvpsDistance
+drop_columns_list: # Ver3.0에 따른 drop 칼럼 목록
+  - D01
+  - D02
+  - D03
+  - D04
+  - D05
+  - D06
+  - D07
+  - D08
+  - D09
+  - D10
+  - D11
+  - D12
+  - D13
+  - D14
+  - D15
+  - D16
+  - D17
+  - D18
+  - D19
+  - D20
+  - D21
+  - D22
+  - D23
+  - D24
+  - D25
+  - D26
+  - F01
+  - F02
+  - F03
+  - F04
+  - F05
+  - F06
+  - F07
+  - F08
+  - F09
+  - F11
+  - F12
+  - F13
+  - F14
+  - F15
+  - F16
+  - F17
+  - F18
+  - F19
+  - F20
+  - L01
+  - L03
+  - L04
+  - L05
+  - N01
+  - N02
+  - N03
+  - N04
+  - N05
+  - N07
+  - N08
+  - O01
+  - O02
+  - O03
+  - O04
+  - O05
+  - P01
+  - P02
+  - P03
+  - Q01
+  - Q02
+  - Q03
+  - Q04
+  - Q05
+  - Q06
+  - Q07
+  - Q08
+  - Q09
+  - Q10
+  - Q12
+  - Q13
+  - Q14
+  - Q15
+  - R01
+  - R02
+  - R03
+  - R04
+  - R05
+  - R06
+  - R07
+  - R08
+  - R09
+  - R10
+  - R13
+  - excluExtent
+  - Gen_20
+  - Gen_20Under
+  - Gen_30
+  - Gen_40
+  - Gen_Over50
+  - Subway_count
+  - bus_count
+  - Gen3034
