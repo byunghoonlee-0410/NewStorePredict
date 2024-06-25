@@ -3,14 +3,10 @@ import pandas as pd
 import numpy as np
 import yaml
 from sklearn.preprocessing import OneHotEncoder, StandardScaler
-import pickle
+import joblib
 
 pd.options.mode.copy_on_write = True
 # pd.set_option('future.no_silent_downcasting', True)
-
-global _cfg_preprocess
-with open(r'./config/config_OriginData_preprocess.yaml','r',encoding='utf-8') as f:
-    _cfg_preprocess = yaml.load(f,Loader=yaml.FullLoader)
 
 class preprocess_Origin:
     """
@@ -19,11 +15,14 @@ class preprocess_Origin:
     데이터 전처리는 변수 통합 + 경쟁점 데이터 활용 + 표준화 스케일링 (StandardScaler 활용)
     """
     def __init__(self,*data):
+        self.data = data[0]
+        with open(r'./config/config_OriginData_preprocess.yaml','r',encoding='utf-8') as f:
+            self._cfg_preprocess = yaml.load(f,Loader=yaml.FullLoader)
         try:
-            self.data = data[0]
-            if self.data[0] != '800':
-                self.error_code = self.data[0]
-            else:
+            if isinstance(self.data,str):
+                self.error_code = self.data
+                
+            elif (isinstance(self.data,tuple))  & (self.data[0] == "800"):
                 self.error_code = self.data[0]
                 self.df_Reginal_overview_old = self.data[1] # 지역개요
                 self.df_Location_type_old = self.data[2]  # 입지유형
@@ -40,6 +39,8 @@ class preprocess_Origin:
                 self.df_subway_result_old = self.data[13] # 오픈메이트 지하철 결과
                 self.df_train_result_old = self.data[14] # 오픈메이트 기차역 결과 
                 self.df_store_result_old = self.data[15] # 오픈메이트 주변상권 결과
+            else:
+                self.error_code = '920_01'
         except:
             self.error_code = '920_01'
 
@@ -49,7 +50,7 @@ class preprocess_Origin:
         데이터 스케일링 모델 로딩
         """
         load_path = filename
-        return pickle.load(open(load_path,"rb"))
+        return joblib.load(open(load_path,"rb"))
     
     def ResidentialHousehold_PreoProcess(self):
         """
@@ -71,7 +72,7 @@ class preprocess_Origin:
             # gridSpNM 칼럼 제거 
             self.df_residentialHousehold_old_sum.set_index("variable",inplace=True)
             # index를 variable로 생성함
-            self.final_df_residentialHousehold_old_sum_final  = self.df_residentialHousehold_old_sum.T.reset_index(drop=True)[_cfg_preprocess["residentialHousehold_columns"]]
+            self.final_df_residentialHousehold_old_sum_final  = self.df_residentialHousehold_old_sum.T.reset_index(drop=True)[self._cfg_preprocess["residentialHousehold_columns"]]
             # 데이터프레임 전치 후 데이터 최종 정리
         except:
             self.error_code = '920_02'
@@ -81,7 +82,7 @@ class preprocess_Origin:
         try:
         # pass_rate (높음~낮음) 까지의 범주형 데이터를 숫자형 범주로 변경
             self.df_passRate_old["passRateSelCd"] = self.df_passRate_old["passRateSelCd"].astype(int)
-            self.df_passRate_old["passRateSelCd"] = self.df_passRate_old["passRateSelCd"].map(_cfg_preprocess["pass_rate"]) 
+            self.df_passRate_old["passRateSelCd"] = self.df_passRate_old["passRateSelCd"].map(self._cfg_preprocess["pass_rate"]) 
             self.df_passRate_old["passRateSelCd"] = self.df_passRate_old["passRateSelCd"].astype(int)
             # GRID 기준 합계 및 평균 계산 (GRID1 / GRID 2~9)
             self.final_df_passRate = pd.DataFrame({"passRate_GRID1":[self.df_passRate_old.loc[self.df_passRate_old["gridSpNm"]=="GRID1","passRateSelCd"].sum()],"passRate_GRIDALL":np.round([self.df_passRate_old.loc[self.df_passRate_old["gridSpNm"]!="GRID1","passRateSelCd"].mean()])})
@@ -102,7 +103,7 @@ class preprocess_Origin:
             # 불필요 칼럼 제거
             self.df_backFacilWorker_grouped.set_index("Name",inplace=True)
             # 인덱스 설정 (Name 기준)
-            self.Final_df_backFacilWorker_grouped_final = self.df_backFacilWorker_grouped.T.reset_index(drop=True)[_cfg_preprocess["backfacilworker_columns"]]
+            self.Final_df_backFacilWorker_grouped_final = self.df_backFacilWorker_grouped.T.reset_index(drop=True)[self._cfg_preprocess["backfacilworker_columns"]]
             # 데이터 프레임 전치 후 인덱스 정리
         except:
             self.error_code = '920_04'
@@ -130,7 +131,7 @@ class preprocess_Origin:
             # 인덱스 칼럼 삭제
             df_passerBy_Pre.set_index("variable",inplace=True)
             # 인덱스 고정 
-            self.df_passerBy_Pre_Final = df_passerBy_Pre.T.reset_index(drop=True)[_cfg_preprocess["passCnt_columns"]]
+            self.df_passerBy_Pre_Final = df_passerBy_Pre.T.reset_index(drop=True)[self._cfg_preprocess["passCnt_columns"]]
             # 데이터 프레임 전치 진행
         except:
             self.error_code = '920_05'
@@ -140,7 +141,7 @@ class preprocess_Origin:
             # 경쟁점 데이터 데이터 프레임화
             if self.df_competition_Store_old.empty: # 경쟁점 정보 데이터가 없을 경우
                 # 빈 데이터프레임 리턴
-                self.df_competitionStore_Final = pd.DataFrame(_cfg_preprocess["df_competitionStore"],index=[0])
+                self.df_competitionStore_Final = pd.DataFrame(self._cfg_preprocess["df_competitionStore"],index=[0])
             else:
                 self.df_competition_Store_old.drop(columns=["gridSpCd"],inplace=True) # 불필요 칼럼 제거
                 df_competitionStore_Final = pd.DataFrame()
@@ -153,7 +154,7 @@ class preprocess_Origin:
                 # 칼럼 정리
                 df_competitionStore_temp.drop(columns=["regnRivalBizTypeCd","variable"],inplace=True)
                 # 불필요 칼럼 제거
-                self.Fillcolumns = self.df_competitionStore_Final = pd.DataFrame(_cfg_preprocess["df_competitionStore"],index=[0])
+                self.Fillcolumns = self.df_competitionStore_Final = pd.DataFrame(self._cfg_preprocess["df_competitionStore"],index=[0])
                 self.df_competitionStore_Final = pd.concat([df_competitionStore_Final,df_competitionStore_temp.set_index("columns").T.reset_index(drop=True)],axis=1)
                 # 경쟁점 데이터 최종 머지
                 if len(self.df_competitionStore_Final.columns) != 17:
@@ -187,28 +188,28 @@ class preprocess_Origin:
     def PreProcess_originData(self):
         try:
             # 데이터 스케일링 진행 & 부족한 데이터 채워넣기
-            self.Final_df_old[_cfg_preprocess["Columns_Fillna"]["string"]] = self.Final_df_old[_cfg_preprocess["Columns_Fillna"]["string"]].fillna("missing")
-            self.Final_df_old[_cfg_preprocess["Columns_Fillna"]["binary"]] = self.Final_df_old[_cfg_preprocess["Columns_Fillna"]["binary"]].fillna("N")
+            self.Final_df_old[self._cfg_preprocess["Columns_Fillna"]["string"]] = self.Final_df_old[self._cfg_preprocess["Columns_Fillna"]["string"]].fillna("missing")
+            self.Final_df_old[self._cfg_preprocess["Columns_Fillna"]["binary"]] = self.Final_df_old[self._cfg_preprocess["Columns_Fillna"]["binary"]].fillna("N")
             self.Final_df_old.fillna(0,inplace=True)
             
             # 시도 데이터의 원핫 인코딩을 위한 시도 데이터 추출
             self.Final_df_old["Address"] = self.df_Reginal_overview_old["oldAddr"].str.split(" ",expand=True)[0].values[0]
             # 주소 단위 네이밍 변환 (한글 => 영문으로 변경) [추후 One-hot 인코딩을 통한 지역별 매출 분포 반영을 하기 위함]        
-            self.Final_df_old["Address"] = self.Final_df_old["Address"].map(_cfg_preprocess["convert_address"])
+            self.Final_df_old["Address"] = self.Final_df_old["Address"].map(self._cfg_preprocess["convert_address"])
             
             # One-hot Encoding [categorical 데이터 / Binary 데이터 2종 모두 전처리 변환]
-            encoder1_list = [_cfg_preprocess[i] for i in _cfg_preprocess["encoder_list1"]]
-            encoder2_list = [_cfg_preprocess[i] for i in _cfg_preprocess["fillna_YN"]]
+            encoder1_list = [self._cfg_preprocess[i] for i in self._cfg_preprocess["encoder_list1"]]
+            encoder2_list = [self._cfg_preprocess[i] for i in self._cfg_preprocess["fillna_YN"]]
             encoder_Ibji1 = OneHotEncoder(categories=encoder1_list)
             encoder_Ibji2 = OneHotEncoder(categories=encoder2_list,drop="if_binary")
             # 2분류 값은 나머지 1개값 제거
-            test_df_corr_ohe = encoder_Ibji1.fit_transform(self.Final_df_old[_cfg_preprocess["encoder_list1"]])
-            test_df_corr_ohe_2 = encoder_Ibji2.fit_transform(self.Final_df_old[_cfg_preprocess["fillna_YN"]])
+            test_df_corr_ohe = encoder_Ibji1.fit_transform(self.Final_df_old[self._cfg_preprocess["encoder_list1"]])
+            test_df_corr_ohe_2 = encoder_Ibji2.fit_transform(self.Final_df_old[self._cfg_preprocess["fillna_YN"]])
             # 최종 데이터 변환
             df_test_df_corr_ohe = pd.DataFrame(test_df_corr_ohe.toarray(),columns=encoder_Ibji1.get_feature_names_out(),index=self.Final_df_old.index)
             df_test_df_corr_ohe_2 =  pd.DataFrame(test_df_corr_ohe_2.toarray(),columns=encoder_Ibji2.get_feature_names_out(),index=self.Final_df_old.index)
             # 최종 데이터 프레임화
-            drop_list = _cfg_preprocess["encoder_list1"] + _cfg_preprocess["fillna_YN"]
+            drop_list = self._cfg_preprocess["encoder_list1"] + self._cfg_preprocess["fillna_YN"]
             self.df_test_final = pd.concat([self.Final_df_old.drop(columns=drop_list),df_test_df_corr_ohe,df_test_df_corr_ohe_2],axis=1)
         except:
             self.error_code = '920_08'
@@ -248,7 +249,7 @@ class preprocess_Origin:
             #     pass
             # elif Df_origin.sum(axis=1).values==0: 
             #     error_code = '924'
-            #     Df_Top5_Sim = pd.DataFrame(_cfg_preprocess["Sim_Origin"])
+            #     Df_Top5_Sim = pd.DataFrame(self._cfg_preprocess["Sim_Origin"])
             #     return [Df_Top5_Sim,error_code]
             
             # 모집단[편의점 전체점포]에 대한 오픈 메이트 데이터를 기준으로, 데이터를 정규화 진행
@@ -277,7 +278,7 @@ class preprocess_Origin:
             
     def select_columns(self):
         try:
-            self.df_test_final = self.df_test_final[_cfg_preprocess["Final_Columns"]]
+            self.df_test_final = self.df_test_final[self._cfg_preprocess["Final_Columns"]]
         except:
             self.error_code = '920_10'
 
@@ -293,7 +294,7 @@ class preprocess_Origin:
     def final_columns_delete(self):
         try:
             # Ver 3.0에 따른 최종 칼럼 목록 Drop 하기
-            self.Df_Final_result_order_scaler.drop(columns=_cfg_preprocess["drop_columns_list"],inplace=True)
+            self.Df_Final_result_order_scaler.drop(columns=self._cfg_preprocess["drop_columns_list"],inplace=True)
         except:
             self.error_code = '920_12'
             
@@ -304,7 +305,7 @@ class preprocess_Origin:
             self.error_code = '920_13'
             
     def __call__(self):
-        if self.error_code != "800":
+        if self.error_code != '800':
             return self.error_code
         else:
             for i in [
@@ -320,7 +321,20 @@ class preprocess_Origin:
             self.Scaling_Old_Data(),
             self.final_columns_delete(),
             self.preprocess_fillna()]:
-                if self.error_code != "800":
+                if i in ["920_01",
+                            "920_02",
+                            "920_03",
+                            "920_04",
+                            "920_05",
+                            "920_06",
+                            "920_07",
+                            "920_08",
+                            "920_09",
+                            "920_10",
+                            "920_11",
+                            "920_12",
+                            "920_13",
+                            ]:
                     return self.error_code
             if self.error_code == "800":
                 return self.error_code,self.Df_Final_result_order_scaler,self.Df_Top5_Sim

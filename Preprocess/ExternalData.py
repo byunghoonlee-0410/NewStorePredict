@@ -4,6 +4,7 @@ import json
 import requests
 import pyproj
 import numpy as np
+import re
 
 """
 주소기반 데이터
@@ -45,11 +46,13 @@ class Data_ExternalData:
         df는 데이터 프레임 형태
         """
         # 클래스 변수 정의
+        self.data = data[0]
+        # 정의된 column 불러오기
         try:
-            self.data = data[0]
-            if self.data[0] != '800':
-                self.error_code = self.data[0]
-            else:
+            if isinstance(self.data,str):
+                self.error_code = self.data
+
+            elif (isinstance(self.data,tuple)) & (self.data[0] == "800"):
                 self.error_code = self.data[0]
                 self.dict_Reginal_overview = self.data[1] # 지역개요
                 self.dist = dist
@@ -67,6 +70,8 @@ class Data_ExternalData:
                 self.train_df= pd.read_parquet(r"./Data/OpenMateTable/train.parquet")
                 # 상권 정보 
                 self.store_df= pd.read_parquet(r"./Data/OpenMateTable/store.parquet")
+            else:
+                self.error_code = '910_01'
         except:
             self.error_code = '910_01'
             
@@ -134,17 +139,27 @@ class Data_ExternalData:
             params = {"query":Final_Address,"analyze_type":"exact"}
             self.requests_result = requests.get(url,headers=headers,params=params)
             # 1번 로직
-            if (self.requests_result.status_code  == 200) & (len(json.loads(self.requests_result.text)["documents"]) > 0):
+            if (self.requests_result.status_code  == 200) & (json.loads(self.requests_result.text)["documents"] !=[]):
                 self.result = json.loads(self.requests_result.text)
                 self.long,self.lat = self.result["documents"][0]["address"]["x"],self.result["documents"][0]["address"]["y"]
             else: # 2번 로직
                 Address = self.dict_Reginal_overview["oldAddr"]
-                headers = {"Authorization": _cfg_API["KAKAO"]["KAKAO_Setting_latlong"]["key"]}
-                params = {"query":Address,"analyze_type":"exact"}
-                self.requests_result = requests.get(url,headers=headers,params=params)
-                if self.requests_result.status_code == 200:
-                    self.result = json.loads(self.requests_result.text)
+                old_ADDR_copile = re.compile(r"(.+[0-9]+번지|호$)")
+                old_ADDR_copile_parsing = old_ADDR_copile.match(Address[0])
+                if old_ADDR_copile_parsing==None:
+                    param = {"query":Address,"analyze_type":"exact"}
+                    self.result = json.loads(str(requests.get(url, headers=headers,params=param).text))
                     self.long,self.lat = self.result["documents"][0]["address"]["x"],self.result["documents"][0]["address"]["y"]
+                elif len(old_ADDR_copile_parsing.group(0)) > 0 :
+                    Address = old_ADDR_copile_parsing.group(0)
+                    param = {"query":Address,"analyze_type":"exact"}
+                    self.result = json.loads(str(requests.get(url, headers=headers,params=param).text))
+                    self.long,self.lat = self.result["documents"][0]["address"]["x"],self.result["documents"][0]["address"]["y"]
+                    # headers = {"Authorization": _cfg_API["KAKAO"]["KAKAO_Setting_latlong"]["key"]}
+                    # self.requests_result = requests.get(url,headers=headers,params=params)
+                    # if self.requests_result.status_code == 200:
+                    #     self.result = json.loads(self.requests_result.text)
+                    #     self.long,self.lat = self.result["documents"][0]["address"]["x"],self.result["documents"][0]["address"]["y"]
                 else:
                     self.error_code = '910_02'
                     return self.error_code
@@ -300,13 +315,16 @@ class Data_ExternalData:
             apt_df=pd.read_parquet(r"./Data/NewData/aptinfo_columnschange.parquet")
             apt_df["Distance"] = np.sqrt((apt_df["X좌표"] - self.x_axis)**2 + (apt_df["Y좌표"] - self.y_axis)**2)
             final_apt = apt_df.loc[apt_df["Distance"]<=self.dist]
-            for i in self.apt_result_new.keys():
-                self.apt_result_new[i] += float(final_apt[i].sum())
-            forecast_apt = pd.read_csv(r"./Data/NewData/forecast_apt.csv").reset_index(drop=True)
-            forecast_apt[["New_x","New_y"]] = forecast_apt.apply(lambda x:self.Convert_Aixs_WGS84_KATEC_Method(x["x"],x["y"]),axis=1,result_type="expand")
-            forecast_apt["final_gap"] = np.sqrt((forecast_apt["New_x"] - self.x_axis)**2 + (forecast_apt["New_y"] - self.y_axis)**2)            
-            forecastapt_final_df = forecast_apt.loc[forecast_apt["final_gap"]<=self.dist].copy()
-            self.apt_result_new["APT_30"] += forecastapt_final_df["세대수"].sum()
+            if len(final_apt) > 0:
+                for i in self.apt_result_new.keys():
+                    self.apt_result_new[i] += float(final_apt[i].sum())
+                forecast_apt = pd.read_csv(r"./Data/NewData/forecast_apt.csv").reset_index(drop=True)
+                forecast_apt[["New_x","New_y"]] = forecast_apt.apply(lambda x:self.Convert_Aixs_WGS84_KATEC_Method(x["x"],x["y"]),axis=1,result_type="expand")
+                forecast_apt["final_gap"] = np.sqrt((forecast_apt["New_x"] - self.x_axis)**2 + (forecast_apt["New_y"] - self.y_axis)**2)            
+                forecastapt_final_df = forecast_apt.loc[forecast_apt["final_gap"]<=self.dist].copy()
+                self.apt_result_new["APT_30"] += forecastapt_final_df["세대수"].sum()
+            else:
+                pass
         except:
             self.error_code = '910_12'
             return self.error_code
@@ -328,9 +346,6 @@ class Data_ExternalData:
                 grouped_final_pop_dict = grouped_final_pop.set_index("New_col").to_dict()["value"]
                 for i in grouped_final_pop_dict.keys():
                     self.pop_result_new[i] += round(grouped_final_pop_dict[i],2)
-            else:
-                self.error_code = '910_13'
-                return self.error_code
         except:
             self.error_code = '910_14'
             return self.error_code
@@ -360,13 +375,10 @@ class Data_ExternalData:
                         self.public_StatisticsKorea_new = worker_result_text[0]
                     else:
                         self.error_code = '910_15'
-                        return self.error_code
                 else: 
                     self.error_code = '910_15'
-                    return self.error_code
             else: 
                 self.error_code = '910_15'
-                return self.error_code
         except:
             self.error_code = '910_15'
             return self.error_code
@@ -405,17 +417,25 @@ class Data_ExternalData:
             addr_1 = self.upmyundong_cd_text["sido_nm"]
             addr_2 = self.upmyundong_cd_text["sgg_nm"]
             addr_3 = self.upmyundong_cd_text["emdong_nm"]
-            
             self.addr_1 = self.convert_sido_name(addr_1)
             df_result_1 = df_Seg.loc[(df_Seg["EMD_KOR_NM"]==addr_3)&(df_Seg["SIG_KOR_NM"]==addr_2)&(df_Seg["CTP_KOR_NM"]==self.addr_1),"SEGMENT"]
-            df_result_2 = df_Seg.loc[(df_Seg["EMD_KOR_NM"].isna())&(df_Seg["SIG_KOR_NM"]==addr_2)&(df_Seg["CTP_KOR_NM"]==self.addr_1),"SEGMENT"]
-            df_result_3 = df_Seg.loc[(df_Seg["EMD_KOR_NM"].isna())&(df_Seg["SIG_KOR_NM"].isna())&(df_Seg["CTP_KOR_NM"]==self.addr_1),"SEGMENT"]
+            df_result_2 = df_Seg.loc[(df_Seg["SIG_KOR_NM"]==addr_2)&(df_Seg["CTP_KOR_NM"]==self.addr_1),"SEGMENT"]
+            df_result_3 = df_Seg.loc[(df_Seg["CTP_KOR_NM"]==self.addr_1),"SEGMENT"]
             if len(df_result_1) == 1:
                 self.final_seg_result["seg"] = df_result_1.to_numpy()[0]
-            elif len(df_result_2) ==1:
-                self.final_seg_result["seg"] = df_result_2.to_numpy()[0]
-            elif len(df_result_3) ==1:
-                self.final_seg_result["seg"] = df_result_3.to_numpy()[0]
+            elif (len(df_result_1) == 0) & (len(df_result_2) > 0) :
+                self.final_seg_result["seg"] = df_result_2.to_numpy()[-1]
+            elif (len(df_result_1) == 0) & (len(df_result_2) == 0) & (len(df_result_3)>0) :
+                self.final_seg_result["seg"] = df_result_3.to_numpy()[-1]
+            else: # 강제 인풋
+                self.final_seg_result["seg"] = "SegB"
+            # print(df_result_1,df_result_2,df_result_3)
+            # if len(df_result_1) == 1:
+            #     self.final_seg_result["seg"] = df_result_1.to_numpy()[0]
+            # elif len(df_result_2) ==1:
+            #     self.final_seg_result["seg"] = df_result_2.to_numpy()[0]
+            # elif len(df_result_3) ==1:
+            #     self.final_seg_result["seg"] = df_result_3.to_numpy()[0]
         except:
             self.error_code = '910_17'
             return self.error_code
@@ -429,30 +449,46 @@ class Data_ExternalData:
         # 괄호를 없애거나 or 뒤에 번호가 적혀있는 정류장들이 있어서 방법에 대해 고민이 필요함
         # 내가 보기에는 괄호없애기 + 뒤에 번호 없애기 + 지역명 맞추기 정도가 베스트일듯?
         try:
-            df_bus_new = pd.DataFrame(_cfg_columns["bus_result_new"],index=[0])
+            self.df_bus_new = pd.DataFrame(_cfg_columns["bus_result_new"],index=[0])
             df_search_bus_station = pd.read_csv(r"./Data/NewData/Bus_LongLat_Search_Final.csv",index_col=0)
             df_search_pop = pd.read_csv(r"./Data/NewData/Bus_Pop_Final.csv",index_col=0)
             df_search_bus_station["distance"] = np.sqrt((df_search_bus_station["x_axis"]-self.x_axis)**2 + (df_search_bus_station["y_axis"]-self.y_axis)**2)
             final_search_bus_station = df_search_bus_station.loc[df_search_bus_station["distance"] <= self.dist,["정류장명","depth1"]]
             if len(final_search_bus_station) == 0:
-                self.df_bus_new = df_bus_new
                 self.df_bus_new["BusCnt"] = 0
             else:
-                station_nm_duplicate = final_search_bus_station["정류장명"].value_counts()
-                station_nm_duplicate_double = final_search_bus_station.loc[station_nm_duplicate[station_nm_duplicate>=2].index.to_list(),["sttnNm","depth1"]]# 동일 명칭일 경우, 합계에서 2로 나눔
-                station_nm_duplicate_single = final_search_bus_station.loc[station_nm_duplicate[station_nm_duplicate==1].index.to_list(),["sttnNm","depth1"]] # 단일 명칭일 경우, 그대로 사용
-                df_final_search_single = df_search_pop.loc[(df_search_pop["sttnNm"].str.contains("|".join(station_nm_duplicate_single["sttnNm"])))&(df_search_pop["sttnNm"].isin(station_nm_duplicate_single["depth1"]))]
-                df_final_search_single_final = df_final_search_single[[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47]].sum(axis=1)
-                if len(station_nm_duplicate_double) >= 2:
-                    double_list = station_nm_duplicate_double.drop_duplicates()
-                    df_final_search_double = df_search_pop.loc[(df_search_pop["sttnNm"].isin(double_list["sttnNm"]))&(df_search_pop["sttnNm"].isin(double_list["depth1"]))]
-                    df_final_search_double_final = df_final_search_double[[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47]].sum(axis=1)
-                    df_final = pd.concat([df_final_search_single_final,df_final_search_double_final],axis=1)
-                    self.df_bus_new = df_final.sum(axis=1)
-                    self.df_bus_new["BusCnt"] = len(final_search_bus_station)
-                else:
-                    self.df_bus_new = df_final_search_single_final[[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47]].sum(axis=1)
-                    self.df_bus_new["BusCnt"] = len(final_search_bus_station)
+                station_nm_duplicate = final_search_bus_station[["정류장명","depth1"]].value_counts()
+                duplicate_list = station_nm_duplicate[station_nm_duplicate>=2].index.to_list()
+                single_list = station_nm_duplicate[station_nm_duplicate==1].index.to_list()
+                if len(duplicate_list) >= 1:
+                    duplicate_list_station = [i[0] for i in duplicate_list]
+                    duplicate_list_name = [i[1] for i in duplicate_list]
+                    df_final_search_duple = df_search_pop.loc[(df_search_pop["sttnNm"].str.contains("|".join(duplicate_list_station)))&(df_search_pop["sttnNm"].str.contains("|".join(duplicate_list_name)))]
+                    if len(df_final_search_duple) > 0 :
+                        df_final_search_duple_final = df_final_search_duple[[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47]].sum(axis=0)
+                        self.df_bus_new.loc["duple",:] = df_final_search_duple_final
+                if len(single_list) >= 1:
+                    single_list_station = [i[0] for i in single_list]
+                    single_list_name = [i[1] for i in single_list]
+                    df_final_search_single = df_search_pop.loc[(df_search_pop["sttnNm"].str.contains("|".join(single_list_station)))&(df_search_pop["sttnNm"].str.contains("|".join(single_list_name)))]
+                    if len(df_final_search_single) > 0:
+                        df_final_search_single_final = df_final_search_single[[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47]].sum(axis=0)
+                        self.df_bus_new.loc["single",:] = df_final_search_single_final
+                self.df_bus_new.fillna(0,inplace=True)
+                self.df_bus_new = pd.DataFrame(self.df_bus_new.sum(axis=0)).T
+                self.df_bus_new["BusCnt"] = 0
+                self.df_bus_new["BusCnt"] += len(duplicate_list)
+                self.df_bus_new["BusCnt"] += len(single_list)
+                # if len(station_nm_duplicate_double) >= 1:
+                #     double_list = station_nm_duplicate_double.drop_duplicates()
+                #     df_final_search_double = df_search_pop.loc[(df_search_pop["sttnNm"].isin(double_list["sttnNm"]))&(df_search_pop["sttnNm"].isin(double_list["depth1"]))]
+                #     df_final_search_double_final = df_final_search_double[[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47]].sum(axis=1)
+                #     df_final = pd.concat([df_final_search_single_final,df_final_search_double_final],axis=1)
+                #     self.df_bus_new = df_final.sum(axis=1)
+                #     self.df_bus_new["BusCnt"] = len(final_search_bus_station)
+                # else:
+                #     self.df_bus_new = df_final_search_single_final[[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47]].sum(axis=1)
+                #     self.df_bus_new["BusCnt"] = len(final_search_bus_station)
         except:
             self.error_code = '910_18'
             return self.error_code
@@ -463,14 +499,14 @@ class Data_ExternalData:
         """
         try:
             df_subway_new = pd.DataFrame(_cfg_columns["subway_result_new"],index=[0])
-            subway_search_df = pd.read_csv(r"./Data/NewData/Subway_Pop_Final.csv")
+            subway_search_df = pd.read_csv(r"./Data/NewData/Subway_Pop_Final.csv",index_col=0)
             subway_search_df["distance"] = np.sqrt((subway_search_df["x_axis"] - self.x_axis)**2 + (subway_search_df["y_axis"] - self.y_axis)**2)
             final_df = subway_search_df.loc[subway_search_df["distance"]<=self.dist]
             if len(final_df) == 0:
                 self.df_subway_new = df_subway_new
                 self.df_subway_new["SubwayCnt"] = 0
             else:
-                self.df_subway_new = final_df[[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47]].sum(axis=1)
+                self.df_subway_new = pd.DataFrame(final_df[_cfg_columns["subway_result_new"].keys()].sum()).T     
                 self.df_subway_new["SubwayCnt"] = len(final_df)
         except:
             self.error_code = '910_19'
@@ -497,7 +533,25 @@ class Data_ExternalData:
                 self.Segment_data_search(),
                 self.Trafficcard_bus(),
                 self.Trafficcard_subway()):
-                if self.error_code != "800":
+                if i in ("910_01",
+                             "910_02",
+                             "910_03",
+                             "910_04",
+                             "910_05",
+                             "910_06",
+                             "910_07",
+                             "910_08",
+                             "910_09",
+                             "910_10",
+                             "910_11",
+                             "910_12",
+                             "910_13",
+                             "910_14",
+                             "910_15",
+                             "910_16",
+                             "910_17",
+                             "910_18",
+                             "910_19"):
                     return self.error_code
             if self.error_code == "800":
                 return self.error_code,self.APT_result_old,self.bus_result_old,self.pop_result_old,self.school_result_old,self.subway_result_old,self.train_result_old,self.store_result_old,self.keyword_result,self.apt_result_new,self.pop_result_new,self.public_StatisticsKorea_new,self.school_new,self.final_seg_result,self.df_bus_new,self.df_subway_new

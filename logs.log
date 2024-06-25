@@ -144,3 +144,13 @@ pickle: {'deps_info': {'pip': '24.0', 'setuptools': '69.5.1', 'pycaret': '3.3.2'
 'cuml' is a soft dependency and not included in the pycaret installation. Please run: `pip install cuml` to install.
 2024-06-20 13:01:29,202:INFO:Initializing load_model()
 2024-06-20 13:01:29,202:INFO:load_model(model_name=./Models/NewModel/NewData_Model_20240618, platform=None, authentication=None, verbose=True)
+2024-06-24 07:08:06,381:WARNING:
+'cuml' is a soft dependency and not included in the pycaret installation. Please run: `pip install cuml` to install.
+2024-06-24 07:08:06,395:WARNING:
+'cuml' is a soft dependency and not included in the pycaret installation. Please run: `pip install cuml` to install.
+2024-06-24 07:08:06,395:WARNING:
+'cuml' is a soft dependency and not included in the pycaret installation. Please run: `pip install cuml` to install.
+2024-06-24 07:08:06,395:WARNING:
+'cuml' is a soft dependency and not included in the pycaret installation. Please run: `pip install cuml` to install.
+2024-06-24 07:08:06,631:INFO:Initializing load_model()
+2024-06-24 07:08:06,631:INFO:load_model(model_name=./Models/NewModel/NewData_Model_20240618, platform=None, authentication=None, verbose=True)

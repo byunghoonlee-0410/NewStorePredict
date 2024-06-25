@@ -9,12 +9,8 @@ import joblib
 
 warnings.filterwarnings('ignore')
 
-global _cfg_predictor
-with open(r'./config/config_predictor.yaml','r',encoding='utf-8') as f:
-    _cfg_predictor = yaml.load(f,Loader=yaml.FullLoader)
-
-for i in range(5):
-    globals()["SimilarStoreInfoList_{}".format(i+1)] = _cfg_predictor["SimilarStoreInfoList"]
+# for i in range(5):
+#     globals()["SimilarStoreInfoList_{}".format(i+1)] = _cfg_predictor["SimilarStoreInfoList"]
 
 
 def model_load(filepath):
@@ -35,37 +31,47 @@ def predictor(model,json) -> dict:
     Returns:
         dict: Json Body
     """
+    with open(r'./config/config_predictor.yaml','r',encoding='utf-8') as f:
+        _cfg_predictor = yaml.load(f,Loader=yaml.FullLoader)
+        
+    for i in range(5):
+        globals()["SimilarStoreInfoList_{}".format(i+1)] = _cfg_predictor["SimilarStoreInfoList"]
+    
     result_dict = _cfg_predictor["return_dict"]
     result_dict["SimilarStoreInfoList"] = [SimilarStoreInfoList_1,
                                             SimilarStoreInfoList_2,
                                             SimilarStoreInfoList_3,
                                             SimilarStoreInfoList_4,
                                             SimilarStoreInfoList_5]
-    
+    # try:
     origin_data = Data_OriginData(json)
     origin_data_list = origin_data()
     extenal_data = Data_ExternalData(origin_data_list)
     extenal_data_list = extenal_data()
+    # print(type(origin_data_list))
+    # print(type(extenal_data_list))
+    # print(extenal_data_list)
     if (isinstance(origin_data_list,str)) & (origin_data_list !="800"):
         result_dict["errorCode"] = origin_data_list
         return result_dict
-    elif (isinstance(origin_data_list,list))&(origin_data_list[0]=="800")&(isinstance(extenal_data_list,str))&(extenal_data_list!="800"):
+    elif (isinstance(origin_data_list,tuple))&(origin_data_list[0]=="800")&(isinstance(extenal_data_list,str))&(extenal_data_list!="800"):
         result_dict["errorCode"] = extenal_data_list
         return result_dict
-    elif (origin_data_list[0]=="800") & (extenal_data_list[0]=="800"):
+    elif (isinstance(origin_data_list,tuple)) & (origin_data_list[0]=="800") & (isinstance(extenal_data_list,tuple)) & (extenal_data_list[0]=="800"):
         rlestCd,rlestNm = origin_data_list[1]["rlestCd"],origin_data_list[1]["rlestNm"]
         data_list = origin_data_list+extenal_data_list[1:]
         preprocess_Origin_Data = preprocess_Origin(data_list)
         preprocess_New_Data = preprocess_NewData(data_list)
         preprocess_Origin_Data_list = preprocess_Origin_Data()
         preprocess_New_Data_list = preprocess_New_Data()
+        # print(preprocess_Origin_Data_list)
         if (isinstance(preprocess_Origin_Data_list,str))&(preprocess_Origin_Data_list != "800"):
             result_dict["errorCode"] = preprocess_Origin_Data_list
             return result_dict
-        elif ((isinstance(preprocess_Origin_Data_list,list)) & (preprocess_Origin_Data_list[0] == "800")) & ((isinstance(preprocess_New_Data_list,str)) & (str(preprocess_New_Data_list) != "800")):
+        elif ((isinstance(preprocess_Origin_Data_list,tuple)) & (preprocess_Origin_Data_list[0] == "800")) & ((isinstance(preprocess_New_Data_list,str)) & (str(preprocess_New_Data_list) != "800")):
             result_dict["errorCode"] = preprocess_New_Data_list
             return result_dict
-        elif (preprocess_Origin_Data_list[0] == "800") & (preprocess_New_Data_list[0] == "800"):
+        elif (isinstance(preprocess_Origin_Data_list,tuple)) & (preprocess_Origin_Data_list[0] == "800") & (isinstance(preprocess_New_Data_list,tuple)) &(preprocess_New_Data_list[0] == "800"):
             input_data = pd.concat([preprocess_Origin_Data_list[1],preprocess_New_Data_list[1]],axis=1)
             simility_data = preprocess_Origin_Data_list[2].to_dict(orient="index")
             predict_value = model.predict(input_data[_cfg_predictor["final_input_columns"]])
@@ -82,8 +88,14 @@ def predictor(model,json) -> dict:
                                             SimilarStoreInfoList_3,
                                             SimilarStoreInfoList_4,
                                             SimilarStoreInfoList_5]
+
             return result_dict
         else:
+            result_dict["errorCode"] = "940_01"
             return result_dict
     else:
+        result_dict["errorCode"] = "940_02"
         return result_dict
+    # except:
+    #     result_dict["errorCode"] = "940_03"
+    #     return result_dict
