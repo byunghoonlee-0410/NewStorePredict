@@ -15,9 +15,12 @@ class preprocess_Origin:
     데이터 전처리는 변수 통합 + 경쟁점 데이터 활용 + 표준화 스케일링 (StandardScaler 활용)
     """
     def __init__(self,*data):
-        self.data = data[0]
+        # config 파일 불러오기
+        with open(r"./config/config_errorcode.yaml","r",encoding="utf-8") as e:
+            self._cfg_error = yaml.load(e,Loader=yaml.FullLoader)
         with open(r'./config/config_OriginData_preprocess.yaml','r',encoding='utf-8') as f:
             self._cfg_preprocess = yaml.load(f,Loader=yaml.FullLoader)
+        self.data = data[0]
         try:
             if isinstance(self.data,str):
                 self.error_code = self.data
@@ -39,8 +42,6 @@ class preprocess_Origin:
                 self.df_subway_result_old = self.data[13] # 오픈메이트 지하철 결과
                 self.df_train_result_old = self.data[14] # 오픈메이트 기차역 결과 
                 self.df_store_result_old = self.data[15] # 오픈메이트 주변상권 결과
-            else:
-                self.error_code = '920_01'
         except:
             self.error_code = '920_01'
 
@@ -78,7 +79,10 @@ class preprocess_Origin:
             self.error_code = '920_02'
             
     def passRate_PreProcess(self):
-        # 통과율 관련 데이터프레임화
+        """
+        통과율은 높음,중간,낮음으로 구분되어있어서 해당 값들을 모두 int화 시킴
+        encoding 을 통해서, 각 값에 맞게끔 변경함.
+        """
         try:
         # pass_rate (높음~낮음) 까지의 범주형 데이터를 숫자형 범주로 변경
             self.df_passRate_old["passRateSelCd"] = self.df_passRate_old["passRateSelCd"].astype(int)
@@ -90,6 +94,9 @@ class preprocess_Origin:
             self.error_code = '920_03'
     
     def backfacilworker_PreProcess(self):
+        """
+        배후시설 근무인또한, 합계 계산 진행
+        """
         try:
             # 배후시설근무인 데이터프레임화
             self.df_backFacilWorker_old.loc[self.df_backFacilWorker_old["gridSpNm"]=="GRID1","GRID"] = "GRID1"
@@ -110,6 +117,9 @@ class preprocess_Origin:
     
     
     def passCnt_PreProcess(self):
+        """
+        통행인은 남/여 합계 + 그리드별 합계로 구성함
+        """
         try:
         # 통행인 데이터 데이터프레임화
             df_passerBy_Pre = pd.DataFrame()
@@ -137,6 +147,10 @@ class preprocess_Origin:
             self.error_code = '920_05'
     
     def Competition_Store(self):
+        """
+        경쟁점 데이터 합계 계산
+        리턴값 : 그리드별 경쟁점 개수, 그리드별 평균 매출액, 그리드별 옆균 크기
+        """
         try:
             # 경쟁점 데이터 데이터 프레임화
             if self.df_competition_Store_old.empty: # 경쟁점 정보 데이터가 없을 경우
@@ -164,6 +178,9 @@ class preprocess_Origin:
             self.error_code = '920_06'
         
     def Origin_Table_RFC(self):
+        """
+        RFC 관련 데이터 merge 진행
+        """
         try:
             # 데이터셋을 Concat 하여, 다음 절차로 넘기기 위한 작업
             self.Final_df_old = pd.concat([self.df_Reginal_overview_old,
@@ -186,6 +203,10 @@ class preprocess_Origin:
             self.error_code = '920_07'
         
     def PreProcess_originData(self):
+        """
+        데이터 스케일링 진행
+        유사점 검색을 위한 방법중 한가지임...
+        """
         try:
             # 데이터 스케일링 진행 & 부족한 데이터 채워넣기
             self.Final_df_old[self._cfg_preprocess["Columns_Fillna"]["string"]] = self.Final_df_old[self._cfg_preprocess["Columns_Fillna"]["string"]].fillna("missing")
@@ -243,15 +264,6 @@ class preprocess_Origin:
             # 신규점포에 대한 누락값 0으로 채우기
             Df_origin = Df_origin.fillna(0)
             
-            # 2023년 9월 26일 업데이트
-            # 오리진 데이터의 각 데이터들이 모두 0일경우 에러 코드 처리 진행 
-            # if Df_origin.sum(axis=1).values!=0: 
-            #     pass
-            # elif Df_origin.sum(axis=1).values==0: 
-            #     error_code = '924'
-            #     Df_Top5_Sim = pd.DataFrame(self._cfg_preprocess["Sim_Origin"])
-            #     return [Df_Top5_Sim,error_code]
-            
             # 모집단[편의점 전체점포]에 대한 오픈 메이트 데이터를 기준으로, 데이터를 정규화 진행
             scaler = StandardScaler()
             Df_compare_scale = pd.DataFrame(scaler.fit_transform(Df_compare),index=Df_compare.index,columns=Df_compare.columns) # 유사점 비교용 데이터 스케일링
@@ -277,6 +289,9 @@ class preprocess_Origin:
             self.error_code = '920_09'
             
     def select_columns(self):
+        """
+        필요 칼럼만 별도 추출
+        """
         try:
             self.df_test_final = self.df_test_final[self._cfg_preprocess["Final_Columns"]]
         except:
@@ -284,6 +299,9 @@ class preprocess_Origin:
 
     
     def Scaling_Old_Data(self):
+        """
+        스케일링 진행
+        """
         try:
             # 데이터 스케일링 진행
             scaler = self.load_model(r"./Models/Preprocessing/S_Scaler.pkl")
@@ -292,6 +310,9 @@ class preprocess_Origin:
             self.error_code = '920_11'
             
     def final_columns_delete(self):
+        """
+        불필요 칼럼 삭제
+        """
         try:
             # Ver 3.0에 따른 최종 칼럼 목록 Drop 하기
             self.Df_Final_result_order_scaler.drop(columns=self._cfg_preprocess["drop_columns_list"],inplace=True)
@@ -299,6 +320,9 @@ class preprocess_Origin:
             self.error_code = '920_12'
             
     def preprocess_fillna(self):
+        """
+        비어있는 칼럼에 대해 0투입
+        """
         try:
             self.Df_Final_result_order_scaler.fillna(0,inplace=True)
         except:
@@ -321,20 +345,10 @@ class preprocess_Origin:
             self.Scaling_Old_Data(),
             self.final_columns_delete(),
             self.preprocess_fillna()]:
-                if i in ["920_01",
-                            "920_02",
-                            "920_03",
-                            "920_04",
-                            "920_05",
-                            "920_06",
-                            "920_07",
-                            "920_08",
-                            "920_09",
-                            "920_10",
-                            "920_11",
-                            "920_12",
-                            "920_13",
-                            ]:
-                    return self.error_code
-            if self.error_code == "800":
+                if i in self._cfg_error["Preprocess_OriginData"]:
+                    self.error_code = i
+                    break
+            if self.error_code in self._cfg_error["Preprocess_OriginData"]:
+                return self.error_code
+            else:
                 return self.error_code,self.Df_Final_result_order_scaler,self.Df_Top5_Sim

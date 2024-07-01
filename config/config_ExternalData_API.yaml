@@ -1,10 +1,10 @@
 KAKAO: # API 에 필요한 데이터들을 정리한 YAML 셋팅파일입니다.
   KAKAO_ULR_latlong: https://dapi.kakao.com/v2/local/search/address.json # 카카오주소 => 위경도 좌표계 변환 API 
   KAKAO_Setting_latlong: # 카카오 위경도 좌표계 변환을 위한 Setting 값
-    key: KakaoAK 18d074e0687a40a66ac3373c4b36f8f9
+    key: KakaoAK 1155e1797dbe30f3427062cd770205cd
   KAKAO_URL_keyword: https://dapi.kakao.com/v2/local/search/keyword.json
   KAKAO_Setting_Keyword: # 카카오 키워드 검색
-    key: KakaoAK 18d074e0687a40a66ac3373c4b36f8f9
+    key: KakaoAK 1155e1797dbe30f3427062cd770205cd
     query_list:
     - 마트
     - 편의점
@@ -44,8 +44,8 @@ Public: # 공공데이터
     Valid_key_url: https://sgisapi.kostat.go.kr/OpenAPI3/auth/authentication.json
     cd_serach_url: https://sgisapi.kostat.go.kr/OpenAPI3/addr/rgeocodewgs84.json
     worker_serach_url: https://sgisapi.kostat.go.kr/OpenAPI3/stats/population.json
-    sgis_service_id: 1b16da667cd34cf39cbb
-    sgis_security_key: d73f90414252497daa36
+    sgis_service_id: fb09637dd4f24e829f45
+    sgis_security_key: fd09b292aff84341a8c3
 Convert_Sido:
   서울특별시: 서울
   경기도: 경기

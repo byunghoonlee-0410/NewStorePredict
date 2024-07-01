@@ -18,17 +18,24 @@ class preprocess_NewData:
     Standardscaler Scaling 진행
     """
     def __init__(self,*data):
-                #         keyword_result, # 키워드 검색 결과 신규 : 데이터프레임
-                # apt_result_new, # 아파트 검색 결과 신규 : 데이터프레임
-                # pop_result_new, # 인구 검색 결과 신규 : 사전
-                # public_StatisticsKorea_new, # 지역구 정보 : 사전
-                # school_new, # 학교 결과 신규 : 사전
-                # final_seg_result, # 세그먼트 결과 신규 : 사전
-                # df_bus_new, # 버스 승하차인구 결과 신규 : 데이터프레임
-                # df_subway_new,# 지하철 승하차인구 결과 신규 : 데이터프레임,
-                # df_Store_detail # 평형 데이터
+        """
+        인풋 데이터 목록:
+        keyword_result, # 키워드 검색 결과 신규 : 데이터프레임
+        apt_result_new, # 아파트 검색 결과 신규 : 데이터프레임
+        pop_result_new, # 인구 검색 결과 신규 : 사전
+        public_StatisticsKorea_new, # 지역구 정보 : 사전
+        school_new, # 학교 결과 신규 : 사전
+        final_seg_result, # 세그먼트 결과 신규 : 사전
+        df_bus_new, # 버스 승하차인구 결과 신규 : 데이터프레임
+        df_subway_new,# 지하철 승하차인구 결과 신규 : 데이터프레임,
+        df_Store_detail # 평형 데이터
+        """
+ 
         with open(r'./config/config_ExternalData_preprocess.yaml','r',encoding='utf-8') as f:
             self._cfg_preprocess = yaml.load(f,Loader=yaml.FullLoader)
+            
+        with open(r"./config/config_errorcode.yaml","r",encoding="utf-8") as e:
+            self._cfg_error = yaml.load(e,Loader=yaml.FullLoader)
         self.data = data[0]
         try:
             if isinstance(self.data,str):
@@ -54,8 +61,6 @@ class preprocess_NewData:
                                                 self.df_subway_new],axis=1
                                                 )
                 self.new_data_concat["pyung"] = pyung
-            else:
-                self.error_code = '930_01'
         except:
             self.error_code = '930_01'
             
@@ -206,13 +211,10 @@ class preprocess_NewData:
             self.preprocess_scaling(),
             self.preprocess_Seg(),
             self.preprocess_fillna()]:
-                if i in ["930_01",
-                            "930_02",
-                            "930_03",
-                            "930_04",
-                            "930_05",
-                            "930_06",
-                            "930_07"]:
-                    return self.error_code
-            if self.error_code == "800":
+                if i in self._cfg_error["PreProcess_ExternalData"]:
+                    self.error_code = i
+                    break
+            if self.error_code in self._cfg_error["PreProcess_ExternalData"]:
+                return self.error_code
+            else:
                 return self.error_code,self.Df_Final_result_order_scaler

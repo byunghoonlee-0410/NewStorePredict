@@ -50,7 +50,6 @@ def predictor(model,json) -> dict:
     extenal_data_list = extenal_data()
     # print(type(origin_data_list))
     # print(type(extenal_data_list))
-    # print(extenal_data_list)
     if (isinstance(origin_data_list,str)) & (origin_data_list !="800"):
         result_dict["errorCode"] = origin_data_list
         return result_dict
