@@ -1,14 +1,10 @@
 from typing import Any
 import pandas as pd
 import yaml
-import pickle
+import joblib
 
 pd.options.mode.copy_on_write = True
 # pd.set_option('future.no_silent_downcasting', True)
-
-global _cfg_preprocess
-with open(r'./config/config_ExternalData_preprocess.yaml','r',encoding='utf-8') as f:
-    _cfg_preprocess = yaml.load(f,Loader=yaml.FullLoader)
 
 class preprocess_NewData:
     """
@@ -22,20 +18,30 @@ class preprocess_NewData:
     Standardscaler Scaling 진행
     """
     def __init__(self,*data):
-                #         keyword_result, # 키워드 검색 결과 신규 : 데이터프레임
-                # apt_result_new, # 아파트 검색 결과 신규 : 데이터프레임
-                # pop_result_new, # 인구 검색 결과 신규 : 사전
-                # public_StatisticsKorea_new, # 지역구 정보 : 사전
-                # school_new, # 학교 결과 신규 : 사전
-                # final_seg_result, # 세그먼트 결과 신규 : 사전
-                # df_bus_new, # 버스 승하차인구 결과 신규 : 데이터프레임
-                # df_subway_new,# 지하철 승하차인구 결과 신규 : 데이터프레임,
-                # df_Store_detail # 평형 데이터
+        """
+        인풋 데이터 목록:
+        keyword_result, # 키워드 검색 결과 신규 : 데이터프레임
+        apt_result_new, # 아파트 검색 결과 신규 : 데이터프레임
+        pop_result_new, # 인구 검색 결과 신규 : 사전
+        public_StatisticsKorea_new, # 지역구 정보 : 사전
+        school_new, # 학교 결과 신규 : 사전
+        final_seg_result, # 세그먼트 결과 신규 : 사전
+        df_bus_new, # 버스 승하차인구 결과 신규 : 데이터프레임
+        df_subway_new,# 지하철 승하차인구 결과 신규 : 데이터프레임,
+        df_Store_detail # 평형 데이터
+        """
+ 
+        with open(r'./config/config_ExternalData_preprocess.yaml','r',encoding='utf-8') as f:
+            self._cfg_preprocess = yaml.load(f,Loader=yaml.FullLoader)
+            
+        with open(r"./config/config_errorcode.yaml","r",encoding="utf-8") as e:
+            self._cfg_error = yaml.load(e,Loader=yaml.FullLoader)
+        self.data = data[0]
         try:
-            self.data = data[0]
-            if self.data[0] != '800':
-                self.error_code = self.data[0]
-            else:
+            if isinstance(self.data,str):
+                self.error_code = self.data
+                
+            elif (isinstance(self.data,tuple)) & (self.data[0] == "800"):
                 self.error_code = self.data[0]
                 self.df_keyword_result = pd.DataFrame(self.data[-8],index=[0])
                 self.df_apt_result_new = pd.DataFrame(self.data[-7],index=[0])
@@ -64,7 +70,7 @@ class preprocess_NewData:
         데이터 스케일링 모델 로딩
         """
         load_path = filename
-        return pickle.load(open(load_path,"rb"))        
+        return joblib.load(open(load_path,"rb"))        
         
     def preprocess_public_subway_pop(self):
         "지하철, 버스에 대한 유동인구 데이터 합계 계산"
@@ -76,6 +82,7 @@ class preprocess_NewData:
             self.new_data_concat.drop(columns=list(self.new_data_concat.columns[self.new_data_concat.columns.str.contains("승차|하차")]),inplace=True)
         except:
             self.error_code = "930_02"
+            return self.error_code
             
     def preprocess_school(self):
         """
@@ -97,6 +104,8 @@ class preprocess_NewData:
             self.new_data_concat.drop(columns=['어린이집TeaCnt','유치원TeaCnt'],inplace=True)
         except:
             self.error_code = "930_03"
+            return self.error_code
+        
     def preprocess_pop(self):
         """거주 인구 관련 데이터 전처리"""
         # 빌라
@@ -158,15 +167,17 @@ class preprocess_NewData:
             self.new_data_concat.drop(columns=["H인구수여_20~29","H인구수여_30~39"],inplace=True)
         except:
             self.error_code = "930_04"   
+            return self.error_code
             
 
     def preprocess_scaling(self):
         """데이터 스케일링 진행"""
         try:
             scaler = self.load_model(r"./Models/NewModel/New_Data_Preprocessing")
-            self.Df_Final_result_order_scaler = pd.DataFrame(scaler.transform(self.new_data_concat[_cfg_preprocess["ScalingColumnslist"]]),index = self.new_data_concat.index, columns = self.new_data_concat[_cfg_preprocess["ScalingColumnslist"]].columns)
+            self.Df_Final_result_order_scaler = pd.DataFrame(scaler.transform(self.new_data_concat[self._cfg_preprocess["ScalingColumnslist"]]),index = self.new_data_concat.index, columns = self.new_data_concat[self._cfg_preprocess["ScalingColumnslist"]].columns)
         except:
             self.error_code = "930_05"
+            return self.error_code
             
     def preprocess_Seg(self):
         """
@@ -180,15 +191,17 @@ class preprocess_NewData:
             self.Df_Final_result_order_scaler.drop(columns=["SEG"],inplace=True)
         except:
             self.error_code = "930_06"
+            return self.error_code
             
     def preprocess_fillna(self):
         try:
             self.Df_Final_result_order_scaler.fillna(0,inplace=True)
         except:
             self.error_code = "930_07"
+            return self.error_code
     
     def __call__(self):
-        if self.error_code != "800":
+        if self.error_code != '800':
             return self.error_code
         else:
             for i in [
@@ -198,8 +211,10 @@ class preprocess_NewData:
             self.preprocess_scaling(),
             self.preprocess_Seg(),
             self.preprocess_fillna()]:
-                if self.error_code != "800":
-                    return self.error_code
-            if self.error_code == "800":
+                if i in self._cfg_error["PreProcess_ExternalData"]:
+                    self.error_code = i
+                    break
+            if self.error_code in self._cfg_error["PreProcess_ExternalData"]:
+                return self.error_code
+            else:
                 return self.error_code,self.Df_Final_result_order_scaler
-
