@@ -14,7 +14,7 @@ import re
 SEG데이터는 원천이 아닌곳에서 발생하므로, 추후 Preprocess 절차로 넣을 예정임
 """
 
-pd.options.mode.copy_on_write = True
+# pd.options.mode.copy_on_write = True
 
 # Static Method 에서 활용하는 변수이므로 글로벌 변수로 선언하여 활용함
 # 원천 데이터에서 필요한 파라미터 불러오기
@@ -462,13 +462,6 @@ class Data_ExternalData:
                 self.final_seg_result["seg"] = df_result_3.to_numpy()[-1]
             else: # 강제 인풋
                 self.final_seg_result["seg"] = "SegB"
-            # print(df_result_1,df_result_2,df_result_3)
-            # if len(df_result_1) == 1:
-            #     self.final_seg_result["seg"] = df_result_1.to_numpy()[0]
-            # elif len(df_result_2) ==1:
-            #     self.final_seg_result["seg"] = df_result_2.to_numpy()[0]
-            # elif len(df_result_3) ==1:
-            #     self.final_seg_result["seg"] = df_result_3.to_numpy()[0]
         except:
             self.error_code = '910_17'
             return self.error_code

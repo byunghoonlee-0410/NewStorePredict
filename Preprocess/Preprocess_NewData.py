@@ -3,7 +3,7 @@ import pandas as pd
 import yaml
 import joblib
 
-pd.options.mode.copy_on_write = True
+# pd.options.mode.copy_on_write = True
 # pd.set_option('future.no_silent_downcasting', True)
 
 class preprocess_NewData:

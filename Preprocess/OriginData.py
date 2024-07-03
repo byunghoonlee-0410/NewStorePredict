@@ -10,7 +10,7 @@ RFC가 입력한 데이터를 정제합니다.
 2024년 6월 11일 : 입력데이터 비정상에 대한 고민 1차 진행함
 => 만약 가능하다면, yaml에서 별도로 구성하고 만드는 방법으로 고민해봐야할듯함...
 """
-pd.options.mode.copy_on_write = True # 판다스 에러 제거
+# pd.options.mode.copy_on_write = True # 판다스 에러 제거
 # pd.set_option('future.no_silent_downcasting', True)
 
 class Data_OriginData:
