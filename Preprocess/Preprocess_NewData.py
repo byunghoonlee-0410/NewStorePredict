@@ -184,6 +184,15 @@ class preprocess_NewData:
         세그먼트 데이터 관련 원핫 인코딩
         """
         try:
+            # 중간 데이터 리턴에 따른 내용 추가
+            self.middle_data = self.new_data_concat[self._cfg_preprocess["ScalingColumnslist"]].copy()
+            self.middle_data["SEG"] = self.final_seg_result["seg"]
+            self.middle_data.loc[self.middle_data["SEG"]=="SegA",["emd_seg_01_SegA","emd_seg_01_SegB","emd_seg_01_SegC"]] = [1,0,0]
+            self.middle_data.loc[self.middle_data["SEG"]=="SegB",["emd_seg_01_SegA","emd_seg_01_SegB","emd_seg_01_SegC"]] = [0,1,0]
+            self.middle_data.loc[self.middle_data["SEG"]=="SegC",["emd_seg_01_SegA","emd_seg_01_SegB","emd_seg_01_SegC"]] = [0,0,1]
+            self.middle_data.drop(columns=["SEG"],inplace=True)
+            
+            # 최종 인풋 데이터의 세그먼트 데이터 원핫 인코딩
             self.Df_Final_result_order_scaler["SEG"] = self.final_seg_result["seg"]
             self.Df_Final_result_order_scaler.loc[self.Df_Final_result_order_scaler["SEG"]=="SegA",["emd_seg_01_SegA","emd_seg_01_SegB","emd_seg_01_SegC"]] = [1,0,0]
             self.Df_Final_result_order_scaler.loc[self.Df_Final_result_order_scaler["SEG"]=="SegB",["emd_seg_01_SegA","emd_seg_01_SegB","emd_seg_01_SegC"]] = [0,1,0]
@@ -217,4 +226,4 @@ class preprocess_NewData:
             if self.error_code in self._cfg_error["PreProcess_ExternalData"]:
                 return self.error_code
             else:
-                return self.error_code,self.Df_Final_result_order_scaler
+                return self.error_code,self.Df_Final_result_order_scaler,self.middle_data
