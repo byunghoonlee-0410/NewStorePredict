@@ -21,7 +21,7 @@ class Data_OriginData:
     입력된 Origin 데이터 (RFC 입력 데이터) 를 정렬하여 각 타이틀 단위로 리턴함
     입력 데이터 원천 : 점포개발시스템
     """
-    def __init__(self,input:json):
+    def __init__(self,input):
         """
         init 함수는 Json을 불러오는 용도로 사용
         점포개발시스템에서 Json으로 데이터가 넘어옴
@@ -37,7 +37,9 @@ class Data_OriginData:
         self.error_code = '800' # 800 에러코드는 정상 에러코드임
         # json 데이터 읽어오기
         try:
-            if len(input) < 100: # 테스트용을 위한 Json 로드 방법 (파일단위, 입력 자체가 100글자 이내라 한정해놓은것임)
+            if isinstance(input,dict):
+                self.json_data = input
+            elif len(input) < 100: # 테스트용을 위한 Json 로드 방법 (파일단위, 입력 자체가 100글자 이내라 한정해놓은것임)
                 with open(input,"r",encoding="utf-8") as f: 
                     self.json_data = json.load(f) 
             else: # 실제 운영단위에서 이용하는 방법
@@ -62,11 +64,13 @@ class Data_OriginData:
         """
         try:
             dict_Reginal_overview = {} # 사전 정의
+            print(self.json_data)
             for i in self._cfg["Origin_Data"]["Regional_overview"]:
-                dict_Reginal_overview[i] = self.json_data[i] # 사전값을 매핑함
+                if i in self.json_data.keys():
+                    dict_Reginal_overview[i] = self.json_data[i] # 사전값을 매핑함
             self.df_Regional_overview = pd.DataFrame(dict_Reginal_overview,index=[0]) # 데이터프레임으로 변경
             excluded_col = [i for i in self.df_Regional_overview.columns.to_list() if i not in self._cfg["Origin_Data"]["Regional_overview"]] 
-            self.df_Regional_overview[excluded_col] = None # 누락칼럼에 대해서 None 대입
+            self.df_Regional_overview.loc[0,excluded_col] = None # 누락칼럼에 대해서 None 대입
         except:
             self.error_code = '900_02' # 에러발생시 900_02 리턴
             return self.error_code
@@ -79,10 +83,11 @@ class Data_OriginData:
         try:
             dict_Location_type = {}
             for i in self._cfg["Origin_Data"]["Location_type"]:
-                dict_Location_type[i] = self.json_data[i]
+                if i in self.json_data.keys():
+                    dict_Location_type[i] = self.json_data[i] # 사전값을 매핑함
             self.df_Location_type = pd.DataFrame(dict_Location_type,index=[0])
             excluded_col = [i for i in self.df_Location_type.columns.to_list() if i not in self._cfg["Origin_Data"]["Location_type"]] 
-            self.df_Location_type[excluded_col] = None
+            self.df_Location_type.loc[0,excluded_col] = None
         except:
             self.error_code = '900_03' # 에러 발생시 900_03 리턴
             return self.error_code

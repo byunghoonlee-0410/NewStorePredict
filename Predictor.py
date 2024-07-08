@@ -50,20 +50,20 @@ def predictor(model,json) -> dict:
         extenal_data = Data_ExternalData(origin_data_list)
         extenal_data_list = extenal_data()
         # 조건에 따라, 전처리 로직 진행 or 에러 코드 리턴
-        if (isinstance(origin_data_list,str)) & (origin_data_list !="800"):
-            result_dict["errorCode"] = origin_data_list
-            return result_dict,origin_input_data
-        elif (isinstance(origin_data_list,tuple))&(origin_data_list[0]=="800")&(isinstance(extenal_data_list,str))&(extenal_data_list!="800"):
+        if (isinstance(origin_data_list,str)) & (origin_data_list !="800"): # 에러코드가 나올경우, 조건은 string으로 반응하며, 800 코드외의 코드가 나옴
+            result_dict["errorCode"] = origin_data_list 
+            return result_dict,origin_input_data # 에러코드와 결과값을 동시에 내보냄
+        elif (isinstance(origin_data_list,tuple))&(origin_data_list[0]=="800")&(isinstance(extenal_data_list,str))&(extenal_data_list!="800"): # 외부 데이터 에러코드 처리
             result_dict["errorCode"] = extenal_data_list
             return result_dict,origin_input_data
-        elif (isinstance(origin_data_list,tuple)) & (origin_data_list[0]=="800") & (isinstance(extenal_data_list,tuple)) & (extenal_data_list[0]=="800"):
+        elif (isinstance(origin_data_list,tuple)) & (origin_data_list[0]=="800") & (isinstance(extenal_data_list,tuple)) & (extenal_data_list[0]=="800"): # 정상 코드 처리
             rlestCd,rlestNm = origin_data_list[1]["rlestCd"],origin_data_list[1]["rlestNm"]
-            data_list = origin_data_list+extenal_data_list[1:]
-            preprocess_Origin_Data = preprocess_Origin(data_list)
+            data_list = origin_data_list + extenal_data_list[1:]
+            preprocess_Origin_Data = preprocess_Origin(data_list) # 전처리 코드정리
             preprocess_New_Data = preprocess_NewData(data_list)
             preprocess_Origin_Data_list = preprocess_Origin_Data()
             preprocess_New_Data_list = preprocess_New_Data()
-            if (isinstance(preprocess_Origin_Data_list,str))&(preprocess_Origin_Data_list != "800"):
+            if (isinstance(preprocess_Origin_Data_list,str))&(preprocess_Origin_Data_list != "800"): # 원천 데이터 전처리 로직 에러코드 처리
                 result_dict["errorCode"] = preprocess_Origin_Data_list
                 return result_dict,origin_input_data
             elif ((isinstance(preprocess_Origin_Data_list,tuple)) & (preprocess_Origin_Data_list[0] == "800")) & ((isinstance(preprocess_New_Data_list,str)) & (str(preprocess_New_Data_list) != "800")):
